@@ -18,19 +18,19 @@ If this is your first time using StarryBio, the best place to start is with the 
 
 This wiki is organized into several pages to help you find the information you need quickly.
 
-* **1. [Home](https://github.com/nota9x/StarryBio/wiki)**
+* **0. [Home](https://github.com/nota9x/StarryBio/wiki)**
     * You are here! An overview of the project and documentation.
 
-* **2. [Setup & Configuration Guide](https://github.com/nota9x/StarryBio/wiki/1.-Setup-&-Configuration-Guide)**
+* **1. [Setup & Configuration Guide](https://github.com/nota9x/StarryBio/wiki/1.-Setup-&-Configuration-Guide)**
     * A deep dive into every setting in the `config.js` file. Learn how to manage your profile, links, status indicator, and more.
 
-* **3. [Customization Guide](https://github.com/nota9x/StarryBio/wiki/2.-Customization-Guide)**
+* **2. [Customization Guide](https://github.com/nota9x/StarryBio/wiki/2.-Customization-Guide)**
     * Learn how to change the look and feel of your page by editing `style.css`, changing fonts, and customizing images.
 
-* **4. [Troubleshooting & FAQ](https://github.com/nota9x/StarryBio/wiki/3.-Troubleshooting-&-FAQ)**
+* **3. [Troubleshooting & FAQ](https://github.com/nota9x/StarryBio/wiki/3.-Troubleshooting-&-FAQ)**
     * Solutions to common problems, answers to frequently asked questions, and tips for debugging your page.
 
-* **5. [Deploying Your Site](https://github.com/nota9x/StarryBio/wiki/4.-Deploying-Your-Site)**
+* **4. [Deploying Your Site](https://github.com/nota9x/StarryBio/wiki/4.-Deploying-Your-Site)**
     * A step-by-step guide on how to host your StarryBio page for free using services like Cloudflare Pages, Vercel, GitHub Pages, or Netlify.
 
 ---
