@@ -5,7 +5,7 @@ This guide provides a deep dive into customizing the visual appearance of your S
 **Navigation:**
 
   * **[Back to Wiki Home](https://github.com/nota9x/StarryBio/wiki)**
-  * **[Next: Setup & Configuration Guide](https://github.com/nota9x/StarryBio/wiki/Setup-&-Configuration-Guide)**
+  * **[Next: Troubleshooting & FAQ](https://github.com/nota9x/StarryBio/wiki/Troubleshooting-&-FAQ)**
 
 -----
 
