@@ -26,17 +26,49 @@ Generated files are rebuilt on each build. You do not upload them manually, and 
 
 ## Update StarryBio safely
 
-Use a branch or backup copy of your customized configuration before updating source code. A good update flow is:
+StarryBio includes a repository-aware update command:
 
 ```bash
-git fetch origin
-git pull --ff-only
-pnpm install
+pnpm update:repo
+```
+
+The command uses the canonical `starrybio` remote. If that remote does not exist, it adds `https://github.com/nota9x/StarryBio.git`, fetches its default branch, and then:
+
+1. Records the current commit under `refs/starrybio-update-backups/`.
+2. Stashes tracked and untracked working-tree changes.
+3. Attempts a normal rebase for the cleanest history.
+4. If the rebase conflicts, aborts it and attempts a regular merge.
+5. If the merge also conflicts, aborts it and attempts a rebase that favors local commits only for conflicting hunks.
+6. Restores the stash and runs `pnpm install --frozen-lockfile`.
+
+Every failed Git operation is aborted before another strategy starts. If all strategies fail, the command resets the branch to its exact starting commit and restores the stash. The recovery ref remains available until you delete it deliberately.
+
+If restoring the stash itself conflicts, the command keeps the stash, leaves the conflict visible for manual resolution, and skips dependency installation. It prints the stash commit so the saved changes remain recoverable.
+
+Preview the plan without fetching or changing anything:
+
+```bash
+pnpm update:repo --dry-run
+```
+
+Useful options include:
+
+```bash
+pnpm update:repo --no-install
+pnpm update:repo --branch main
+pnpm update:repo --remote upstream --remote-url https://github.com/nota9x/StarryBio.git
+```
+
+`--remote-url` is used only when the named remote does not already exist. Existing remote URLs are never rewritten automatically.
+
+After a successful update, inspect `git status` and `git diff`, especially if the command reports that it used the local-change-preserving rebase. Resolve restored-stash conflicts in `config/starrybio.config.ts`, `wrangler.jsonc`, `public/`, and any source modifications deliberately. Do not replace your edited configuration with the repository starter file merely to make a conflict disappear.
+
+Then run the release checks and preview:
+
+```bash
 pnpm release:check
 pnpm preview
 ```
-
-Resolve conflicts in `config/starrybio.config.ts`, `wrangler.jsonc`, `public/`, and any source modifications deliberately. Do not replace your edited configuration with the repository starter file merely to make a conflict disappear.
 
 `pnpm release:check` runs formatting verification, linting, Astro/TypeScript checking, unit tests, a production build, browser tests, and `pnpm audit --prod`. It does not deploy, create a Git tag, publish a package, or change your Cloudflare site.
 
