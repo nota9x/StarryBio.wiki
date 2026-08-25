@@ -53,13 +53,12 @@ The pages linked below explain the behavior of each group. This page records the
 
 ## Theme, layout, and motion defaults
 
-`theme` can be a preset string, such as `theme: 'aurora'`, or an object. The supported preset values are `nebula`, `midnight`, `classic-blue`, `aurora`, `eclipse`, `cosmic-gold`, `minimal`, and `terminal`.
+`theme` can be a preset string, such as `theme: 'aurora'`, or an object. The supported preset values are `nebula`, `midnight`, `classic-blue`, `aurora`, `eclipse`, `cosmic-gold`, `minimal`, `terminal`, `supernova`, `black-hole`, `pulsar`, `andromeda`, `mars`, `lunar`, `solar-flare`, `deep-space`, `starlight`, `event-horizon`, `quasar`, `voyager`, `apollo`, `alien`, `cyber-orbit`, `ice-moon`, `titan`, `saturn`, `red-giant`, and `white-dwarf`.
 
 ```ts
 theme: {
   preset: 'midnight',
   accent: '#7ddf9b', // optional #RGB, #RRGGBB, or #RRGGBBAA
-  mode: 'dark', // 'dark' or 'light'
   buttonStyle: 'glass', // glass, solid, outline, minimal, terminal
   background: 'starfield', // starfield, gradient, minimal
   animationIntensity: 'normal', // none, subtle, normal, high
@@ -76,7 +75,7 @@ animation: {
 },
 ```
 
-If `theme` is absent, defaults are `midnight`, dark mode, glass buttons, starfield background, and normal intensity. The `minimal` preset defaults to light mode and a minimal background; the `terminal` preset defaults to terminal button style and terminal layout. Other layout defaults are `centered`, `cards`, `top`, and `above-links`.
+If `theme` is absent, defaults are the intentionally dark `midnight` preset, glass buttons, starfield background, and normal intensity. Every preset defines its own light or dark appearance; there is no manual appearance override. `minimal`, `starlight`, `voyager`, and `apollo` are the intentionally light presets. `minimal` also defaults to a minimal background, while `terminal` defaults to terminal button styling. Other layout defaults are `centered`, `cards`, `top`, and `above-links`.
 
 Both multipliers must be numbers greater than or equal to zero. `0` disables that effect. The visitor’s reduced-motion preference also stops nonessential animated movement, regardless of the chosen intensity.
 

@@ -14,20 +14,40 @@ theme: {
 
 Supported presets are:
 
-| Preset         | Useful starting point                                        |
-| -------------- | ------------------------------------------------------------ |
-| `nebula`       | Purple space palette.                                        |
-| `midnight`     | The default dark blue/gray palette.                          |
-| `classic-blue` | The renamed v2 Bright-style blue gradient.                   |
-| `aurora`       | Green, aurora-like palette.                                  |
-| `eclipse`      | Pink/red dark palette.                                       |
-| `cosmic-gold`  | Warm gold dark palette.                                      |
-| `minimal`      | Light, restrained palette; defaults to a minimal background. |
-| `terminal`     | High-contrast green terminal presentation.                   |
+| Preset           | Appearance | Visual direction                                                           |
+| ---------------- | ---------- | -------------------------------------------------------------------------- |
+| `nebula`         | Dark       | Purple space palette with soft magenta and violet glow.                    |
+| `midnight`       | Dark       | The default restrained blue/gray space palette.                            |
+| `classic-blue`   | Dark       | The renamed v2 Bright-style blue gradient.                                 |
+| `aurora`         | Dark       | Deep green with softly layered aurora color.                               |
+| `eclipse`        | Dark       | Pink/red illumination over near-black surfaces.                            |
+| `cosmic-gold`    | Dark       | Warm, luminous gold against a dark background.                             |
+| `minimal`        | Light      | Restrained neutral surfaces with a minimal background.                     |
+| `terminal`       | Dark       | High-contrast green terminal presentation and technical grid.              |
+| `supernova`      | Dark       | Explosive orange, magenta, and violet gradients with bright highlights.    |
+| `black-hole`     | Dark       | Near-black monochrome surfaces with restrained gravitational-ring glow.    |
+| `pulsar`         | Dark       | Electric cyan and white with sharp radial energy against navy-black.       |
+| `andromeda`      | Dark       | Elegant lavender, dusty pink, and blue-gray with a faint starfield.        |
+| `mars`           | Dark       | Rust red, burnt orange, sand, and dark brown inspired by Mars.              |
+| `lunar`          | Dark       | Clean moon-gray, silver, charcoal, and icy-blue treatment.                  |
+| `solar-flare`    | Dark       | Yellow, orange, and red solar illumination over near-black.                 |
+| `deep-space`     | Dark       | Extremely dark navy with sparse blue-white atmospheric accents.            |
+| `starlight`      | Light      | White, pale blue, and silver with subtle space-inspired sparkle.            |
+| `event-horizon`  | Dark       | Violet and amber accretion-disk light concentrated around dark edges.       |
+| `quasar`         | Dark       | Saturated electric blue, violet, and hot pink with luminous focal points.   |
+| `voyager`        | Light      | Cream, orange, muted blue, charcoal, and a retro telemetry grid.            |
+| `apollo`         | Light      | Off-white, dark navy, and red-orange in a restrained vintage program style. |
+| `alien`          | Dark       | Acid green and ultraviolet atmospheric glow over black.                    |
+| `cyber-orbit`    | Dark       | Cyan and magenta cyber styling with restrained grids and orbital lines.     |
+| `ice-moon`       | Dark       | Frosted cyan and white over deep navy with crystalline highlights.          |
+| `titan`          | Dark       | Hazy amber atmosphere, muted brown, and dark navy.                           |
+| `saturn`         | Dark       | Refined cream, gold, and tan ring accents over blue-black.                  |
+| `red-giant`      | Dark       | Deep crimson, burgundy, burnt orange, and warm red glow.                    |
+| `white-dwarf`    | Dark       | Stark silver-white against charcoal with intense cool-blue highlights.      |
 
 Set `theme: 'aurora'` when a preset is all you need. Use the object form to override it. `accent` must be a hex color: `#RGB`, `#RRGGBB`, or `#RRGGBBAA`.
 
-`mode` accepts `dark` or `light`; it is emitted as a document attribute. The bundled palette tokens are determined by the selected preset, and StarryBio does not automatically switch themes based on the visitor’s operating-system preference. `minimal` is the only preset that defaults to `light`; all other presets default to `dark`.
+Each preset owns its intentional appearance, including palette, background effects, card separation, typography color, borders, shadows, and star colors. There is no separate light/dark setting and StarryBio does not override a preset from the visitor’s operating-system preference. Choose `minimal`, `starlight`, `voyager`, or `apollo` for a light appearance; all other built-in presets are intentionally dark.
 
 ## Change cards, background, and movement
 

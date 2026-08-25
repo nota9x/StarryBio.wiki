@@ -61,11 +61,11 @@ Do not make validation permissive merely to avoid documenting the behavior. The 
 
 For a theme preset:
 
-1. Add the preset name to the schema’s theme enum.
-2. Add a complete token set to `THEME_PRESETS` in `src/config/themes.ts`.
-3. Add a default accent in `DEFAULT_THEME_ACCENTS`.
-4. Add only the CSS rules genuinely needed in `src/styles/theme.css` or the relevant component stylesheet.
-5. Verify narrow/wide layouts, keyboard focus, contrast, and `prefers-reduced-motion`.
+1. Add the preset name to `THEME_PRESET_NAMES` in `src/config/themes.ts`; the strict schema consumes that catalog.
+2. Add one declarative definition to `THEME_PRESETS`, including its intentional `appearance`, semantic colors, background treatment, and any optional decoration, radius, typography, or star-color tokens.
+3. Prefer shared defaults in the theme-definition helper and shared component tokens over duplicating a complete palette or branching in a component.
+4. Add CSS only when a new semantic token or reusable treatment cannot express the design cleanly.
+5. Verify every layout at narrow and wide sizes, including long/minimal content, hover and keyboard focus, contrast, and `prefers-reduced-motion`.
 
 For a layout mode:
 
