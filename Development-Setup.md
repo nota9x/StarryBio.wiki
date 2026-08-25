@@ -1,5 +1,3 @@
-# Development Setup
-
 This section is for changing StarryBio itself: components, styles, configuration schema, generation scripts, or deployment behavior. If you only want to change your own profile, start with [Getting Started](Getting-Started) instead.
 
 ## Prerequisites and first run

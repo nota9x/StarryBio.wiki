@@ -1,5 +1,3 @@
-# Availability and Announcements
-
 StarryBio can show a status badge on the profile image and a schedule dialog, plus a separate dismissible announcement bar. Both features are optional and completely static-configured; they do not query a calendar, chat service, presence API, or account.
 
 ## Availability status

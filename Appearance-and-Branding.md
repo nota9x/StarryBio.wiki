@@ -1,5 +1,3 @@
-# Appearance and Branding
-
 StarryBio’s appearance is configured through `theme`, `layout`, `animation`, and `footer` in `config/starrybio.config.ts`. Built-in theme presets supply the actual palette tokens; an accent override changes the theme accent without requiring CSS edits.
 
 ## Pick a theme

@@ -1,5 +1,3 @@
-# Getting Started
-
 This guide produces a locally running StarryBio site, replaces the starter profile, and prepares the project for [Cloudflare deployment](Deploying-to-Cloudflare). All normal site changes begin in `config/starrybio.config.ts`.
 
 ## What you need

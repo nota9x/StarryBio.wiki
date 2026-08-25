@@ -1,5 +1,3 @@
-# FAQ and Limitations
-
 ## Is StarryBio a hosted service?
 
 No. StarryBio is source code for a single static link-in-bio site. You own and deploy a copy. There is no StarryBio account, hosted admin dashboard, multi-user tenant system, or managed profile editor.

@@ -1,5 +1,3 @@
-# Deploying to Cloudflare
-
 StarryBio builds a static Astro site into `dist/` and deploys it with Wrangler as a Cloudflare Worker using static assets. It is not a Cloudflare Pages project and does not run an Astro adapter or a custom Worker entry point.
 
 ## What the deployment needs

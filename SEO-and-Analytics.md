@@ -1,5 +1,3 @@
-# SEO and Analytics
-
 StarryBio creates ordinary page metadata at build time and can load one supported third-party analytics script. Since the site is static, metadata and analytics settings are public configuration; none of these features provide a private server-side event pipeline.
 
 ## Metadata and sharing cards

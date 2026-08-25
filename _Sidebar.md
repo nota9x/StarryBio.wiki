@@ -1,9 +1,14 @@
-## StarryBio
+> [🏠 **StarryBio Wiki**](Home)
+>
+> Static link-in-bio setup, operation, and development guides.
 
-- [Home](Home)
+---
+
+### ✨ Start here
+
 - [Getting Started](Getting-Started)
 
-## Configure your site
+### 🎨 Configure your site
 
 - [Configuration Reference](Configuration-Reference)
 - [Managing Content](Managing-Content)
@@ -12,7 +17,7 @@
 - [Assets and Generated Downloads](Assets-and-Generated-Downloads)
 - [SEO and Analytics](SEO-and-Analytics)
 
-## Deploy and operate
+### 🚀 Deploy and operate
 
 - [Deploying to Cloudflare](Deploying-to-Cloudflare)
 - [Domains and DNS](Domains-and-DNS)
@@ -21,8 +26,12 @@
 - [Troubleshooting](Troubleshooting)
 - [FAQ and Limitations](FAQ-and-Limitations)
 
-## Develop StarryBio
+### 🛠 Develop StarryBio
 
 - [Development Setup](Development-Setup)
 - [Architecture and Customization](Architecture-and-Customization)
 - [Testing and Contributing](Testing-and-Contributing)
+
+---
+
+[← Documentation home](Home)

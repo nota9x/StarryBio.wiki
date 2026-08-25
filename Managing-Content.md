@@ -1,5 +1,3 @@
-# Managing Content
-
 StarryBio renders one profile page from the ordered `sections` and optional `featured` arrays in `config/starrybio.config.ts`. Edit the file, save, and use the live local reload from `pnpm dev`; run `pnpm build` before publishing the result.
 
 ## Profile
@@ -144,7 +142,7 @@ icon: {
 }
 ```
 
-The build writes only configured Simple Icons to `public/assets/icons/simple-icons/`, using the project’s pinned `simple-icons` package. A wrong inferred name causes a build failure; supply the exact lowercase `slug` from Simple Icons to resolve it. `color` and `darkColor` accept strings or numbers; a leading `#` is optional. A `darkColor` is emitted as a `prefers-color-scheme: dark` icon style.
+The build writes only configured Simple Icons to `public/assets/icons/simple-icons/`, using the project’s pinned `simple-icons` package. A wrong inferred name causes a build failure; supply the exact lowercase `slug` from Simple Icons to resolve it. The [Simple Icons slug index](https://github.com/simple-icons/simple-icons/blob/develop/slugs.md) lists the available slugs. `color` and `darkColor` accept strings or numbers; a leading `#` is optional. A `darkColor` is emitted as a `prefers-color-scheme: dark` icon style.
 
 `pnpm icons` regenerates these icon files. They are generated build output and intentionally ignored by Git.
 

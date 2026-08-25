@@ -1,5 +1,3 @@
-# Domains and DNS
-
 StarryBio is deployed as a Cloudflare Worker with static assets. You can use its account-level `workers.dev` address for initial testing or attach a domain/subdomain that is already an active Cloudflare zone for the public site.
 
 ## Choose the public URL first

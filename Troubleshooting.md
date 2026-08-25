@@ -1,5 +1,3 @@
-# Troubleshooting
-
 Start with the command closest to the failure. StarryBio validates configuration during `pnpm dev` and `pnpm build`, so the terminal’s exact field path is normally the most useful diagnostic.
 
 Do not include private Cloudflare credentials, API tokens, or anything you do not want published when asking for help.

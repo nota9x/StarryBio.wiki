@@ -1,5 +1,3 @@
-# Testing and Contributing
-
 Contributions should preserve StarryBio’s core promise: a strict, configurable static profile site that builds reliably and deploys through Cloudflare Worker static assets.
 
 ## Choose the right starting point

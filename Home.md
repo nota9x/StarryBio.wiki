@@ -1,5 +1,3 @@
-# StarryBio Wiki
-
 StarryBio is a static, configurable link-in-bio site built with Astro. You edit one TypeScript configuration file, build static files, and deploy those files as a Cloudflare Worker with static assets.
 
 It is a good fit for a personal profile, creator hub, or concise landing page that should be fast and inexpensive to operate. It is not a hosted multi-user service: each installation publishes one profile page, and there is no built-in sign-in, admin dashboard, database, or server-side content editor.

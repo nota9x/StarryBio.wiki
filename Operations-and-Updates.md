@@ -1,5 +1,3 @@
-# Operations and Updates
-
 Operating StarryBio is largely a build-and-deploy workflow. There is no live content database to migrate and no server process to restart; each release replaces the static assets deployed by the Worker.
 
 ## Routine content change

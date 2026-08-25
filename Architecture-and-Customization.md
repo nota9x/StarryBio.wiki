@@ -1,5 +1,3 @@
-# Architecture and Customization
-
 StarryBio is a static Astro application. A TypeScript configuration object is validated and normalized at build/request time during development, then Astro renders the profile page and client scripts add the small interactive behaviors (starfield, copy feedback, status dialog, announcement dismissal, and Google Analytics initialization).
 
 ## Data and rendering flow

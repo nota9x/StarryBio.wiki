@@ -1,5 +1,3 @@
-# Security and Privacy
-
 StarryBio’s security model is intentionally simple: it serves a static public profile page. That removes account, database, and server-session risks from the stock deployment, but it also means every configured piece of visitor-facing content is available to anyone who can load the page.
 
 ## What is public

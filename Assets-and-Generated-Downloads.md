@@ -1,5 +1,3 @@
-# Assets and Generated Downloads
-
 StarryBio copies the `public/` directory into the static build and validates configured local asset paths before building. Use it for profile images, favicons, card images, local icon files, and generated downloads.
 
 ## Local and remote assets

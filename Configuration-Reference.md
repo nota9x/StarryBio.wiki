@@ -1,5 +1,3 @@
-# Configuration Reference
-
 StarryBio reads one strict TypeScript object from `config/starrybio.config.ts`. End the object with `satisfies StarryBioConfig`; this keeps editor type checking while the same schema validates the configuration during `pnpm validate`, `pnpm dev`, and `pnpm build`.
 
 ```ts
