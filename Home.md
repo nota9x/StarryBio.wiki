@@ -1,46 +1,54 @@
-# Welcome to the StarryBio Wiki!
+# StarryBio Wiki
 
-Welcome! This wiki is the official documentation hub for the **StarryBio** project. Whether you're setting up your page for the first time or looking to do some advanced customization, you'll find everything you need right here.
+StarryBio is a static, configurable link-in-bio site built with Astro. You edit one TypeScript configuration file, build static files, and deploy those files as a Cloudflare Worker with static assets.
 
-StarryBio is a high-performance, easily configurable "link-in-bio" template designed to be beautiful, fast, and simple to manage. Our goal is to give you a powerful personal landing page without the need for complex setups or build tools.
+It is a good fit for a personal profile, creator hub, or concise landing page that should be fast and inexpensive to operate. It is not a hosted multi-user service: each installation publishes one profile page, and there is no built-in sign-in, admin dashboard, database, or server-side content editor.
 
----
+## Start here
 
-## 🚀 Getting Started
+1. New to StarryBio? Read [Getting Started](Getting-Started) to run the starter site and replace its placeholder content.
+2. Ready to publish? Follow [Deploying to Cloudflare](Deploying-to-Cloudflare), then connect a name you own through [Domains and DNS](Domains-and-DNS).
+3. Already operating an instance? Use [Operations and Updates](Operations-and-Updates) for safe changes, releases, rollback, and recovery guidance.
 
-If this is your first time using StarryBio, the best place to start is with the main project README. It provides a quick overview and setup guide to get you up and running in just a few minutes.
+## Configure the site
 
-* **[Read the Main Project README](https://github.com/nota9x/StarryBio/blob/main/README.md)**
+- [Configuration Reference](Configuration-Reference) — every supported setting, required fields, and defaults.
+- [Managing Content](Managing-Content) — profile, sections, links, featured cards, icons, and time-limited content.
+- [Appearance and Branding](Appearance-and-Branding) — themes, layouts, motion, and footer branding.
+- [Availability and Announcements](Availability-and-Announcements) — visitor-local schedules, status badges, and dismissible notices.
+- [Assets and Generated Downloads](Assets-and-Generated-Downloads) — images, Simple Icons, Open Graph cards, QR codes, and vCards.
+- [SEO and Analytics](SEO-and-Analytics) — metadata and supported analytics providers.
 
----
+## Run and protect an instance
 
-## 📚 Wiki Pages (Table of Contents)
+- [Deploying to Cloudflare](Deploying-to-Cloudflare) — build output, Worker configuration, verification, and no-binding deployment.
+- [Domains and DNS](Domains-and-DNS) — `workers.dev`, custom domains, TLS, canonical URLs, and redirects.
+- [Security and Privacy](Security-and-Privacy) — what is public, headers and CSP, analytics, and safe change practices.
+- [Troubleshooting](Troubleshooting) — configuration, build, Cloudflare, domains, assets, and runtime symptoms.
+- [FAQ and Limitations](FAQ-and-Limitations) — intentionally unsupported functionality and quick answers.
 
-This wiki is organized into several pages to help you find the information you need quickly.
+## Modify StarryBio
 
-* **0. [Home](https://github.com/nota9x/StarryBio/wiki)**
-    * You are here! An overview of the project and documentation.
+The following pages are for people changing the project itself rather than merely configuring a site:
 
-* **1. [Setup & Configuration Guide](https://github.com/nota9x/StarryBio/wiki/1.-Setup-&-Configuration-Guide)**
-    * A deep dive into every setting in the `config.js` file. Learn how to manage your profile, links, status indicator, and more.
+- [Development Setup](Development-Setup)
+- [Architecture and Customization](Architecture-and-Customization)
+- [Testing and Contributing](Testing-and-Contributing)
 
-* **2. [Customization Guide](https://github.com/nota9x/StarryBio/wiki/2.-Customization-Guide)**
-    * Learn how to change the look and feel of your page by editing `style.css`, changing fonts, and customizing images.
+## The operating model
 
-* **3. [Troubleshooting & FAQ](https://github.com/nota9x/StarryBio/wiki/3.-Troubleshooting-&-FAQ)**
-    * Solutions to common problems, answers to frequently asked questions, and tips for debugging your page.
+```text
+config/starrybio.config.ts + public/ assets
+                 │
+                 ├─ validation, generated assets, Simple Icons
+                 ▼
+             Astro build → dist/
+                 │
+                 ▼
+      Wrangler static-assets deploy → Cloudflare Worker
+                 │
+                 ▼
+       visitors receive a static profile page
+```
 
-* **4. [Deploying Your Site](https://github.com/nota9x/StarryBio/wiki/4.-Deploying-Your-Site)**
-    * A step-by-step guide on how to host your StarryBio page for free using services like Cloudflare Pages, Vercel, GitHub Pages, or Netlify.
-
----
-
-## 🤝 How to Contribute
-
-StarryBio is an open-source project, and contributions are always welcome! Whether you've found a bug, have an idea for a new feature, or want to improve the documentation, please feel free to open an issue or submit a pull request on the [main GitHub repository](https://github.com/nota9x/StarryBio).
-
----
-
-## 📄 License
-
-StarryBio is released under the **GPL-3.0 License**. You are free to use, modify, and distribute it for personal or commercial purposes.
+StarryBio does not require Cloudflare D1, KV, R2, Durable Objects, Worker bindings, runtime environment variables, a server entry point, or a database. See [Deploying to Cloudflare](Deploying-to-Cloudflare) for the implications of that design.
