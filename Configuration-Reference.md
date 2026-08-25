@@ -26,7 +26,7 @@ export default config;
 | `announcement` | No       | Dismissible site-wide notice.                                         | Not rendered                    |
 | `seo`          | No       | Description, canonical URL, sharing image, and theme color.           | Derived from page/profile/theme |
 | `ogImage`      | No       | Build-time social image generator.                                    | Disabled                        |
-| `qr`           | No       | Build-time downloadable QR generator.                                 | Disabled                        |
+| `qr`           | No       | Build-time QR generator with an optional profile download action.      | Disabled                        |
 | `analytics`    | No       | One supported external analytics provider.                            | `{ provider: 'none' }`          |
 | `contactCard`  | No       | Build-time downloadable vCard generator.                              | Disabled                        |
 | `footer`       | No       | Custom copyright text.                                                | `© <current year> StarryBio`    |

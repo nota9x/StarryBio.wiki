@@ -73,7 +73,8 @@ Generating a file does not automatically add it to social metadata. Set `seo.ima
 
 ```ts
 qr: {
-  enabled: true,
+  enabled: true, // generates the file during the build
+  showButton: true, // optional; controls the Download QR code profile action
   url: 'https://links.example.com', // optional only when seo.canonicalUrl exists
   output: 'public/qr.png',
 },
@@ -81,7 +82,7 @@ qr: {
 
 The build generates a 960-pixel QR code. `url` is optional only if `seo.canonicalUrl` is configured, in which case that canonical URL becomes the encoded value. The output must stay under `public/` and end in `.png` or `.svg`; use the default `public/qr.png` unless you specifically need SVG output.
 
-When enabled, the page displays a “Download QR code” action that points to the generated public file. Test the downloaded file and scan it after deployment. A QR code should normally encode the final canonical production domain, not a local or `workers.dev` preview URL.
+`enabled` controls QR generation. `showButton` independently controls whether the profile displays the “Download QR code” action; it defaults to `true` for existing configurations. Set `showButton: false` to generate and deploy the QR file without exposing the profile action, so it remains available at its public output URL. Test the downloaded file and scan it after deployment. A QR code should normally encode the final canonical production domain, not a local or `workers.dev` preview URL.
 
 ## Generated contact card
 
