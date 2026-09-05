@@ -4,7 +4,7 @@ StarryBio builds a static Astro site into `dist/` and deploys it with Wrangler a
 
 | Required                                | Why                                                               |
 | --------------------------------------- | ----------------------------------------------------------------- |
-| Node.js 24.0.0+ and pnpm 11.23.0+       | Build the project and run its bundled Wrangler.                   |
+| Node.js 24.0.0+ and pnpm 11.25.0        | Build the project and run its bundled Wrangler.                   |
 | A Cloudflare account                    | Wrangler publishes the static-assets Worker.                      |
 | A unique Worker name under your account | Identifies the deployed Worker and its default `workers.dev` URL. |
 
