@@ -63,10 +63,10 @@ Complete the browser authorization that `wrangler login` opens. `whoami` should 
 ```bash
 pnpm validate
 pnpm build
-pnpm preview
+pnpm preview:cloudflare
 ```
 
-`pnpm preview` first builds and then runs `wrangler dev`. It is useful for checking the actual `dist/` output, `_headers` policy, generated QR/vCard assets, cache paths, and `404.html` behavior before production. It does not publish the site.
+`pnpm preview:cloudflare` first builds and then runs `wrangler dev`. It is useful for checking the actual `dist/` output, `_headers` policy, generated QR/vCard assets, cache paths, and `404.html` behavior before production. It does not publish the site. The shorter `pnpm preview` command is now a provider-neutral Astro preview.
 
 Check at least:
 
@@ -81,7 +81,7 @@ Check at least:
 pnpm deploy
 ```
 
-This runs `pnpm build && wrangler deploy`. Wrangler uploads the completed `dist/` directory according to `wrangler.jsonc` and prints the resulting deployment information. With no custom domain or route configured, Cloudflare provides the Worker’s `workers.dev` address when that account feature is enabled.
+This remains a backwards-compatible alias for `pnpm deploy:cloudflare`, which runs `pnpm build && wrangler deploy`. Wrangler uploads the completed `dist/` directory according to `wrangler.jsonc` and prints the resulting deployment information. With no custom domain or route configured, Cloudflare provides the Worker’s `workers.dev` address when that account feature is enabled.
 
 Open the printed URL and repeat the production checks. In particular, inspect the browser page source or developer tools if a public analytics script is enabled; build success alone does not prove the third party is accepting events.
 

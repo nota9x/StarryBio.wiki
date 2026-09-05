@@ -1,10 +1,10 @@
-This guide produces a locally running StarryBio site, replaces the starter profile, and prepares the project for [Cloudflare deployment](Deploying-to-Cloudflare). All normal site changes begin in `config/starrybio.config.ts`.
+This guide produces a locally running StarryBio site, replaces the starter profile, and prepares one portable build for [Cloudflare, Vercel, Netlify, or another static host](Deployment-Overview). All normal site changes begin in `config/starrybio.config.ts`.
 
 ## What you need
 
-- Node.js **24.0.0 or later**.
-- pnpm **11.23.0 or later**.
-- A Cloudflare account only when you are ready to deploy.
+- Node.js **24.x** (pinned in `.node-version`).
+- pnpm **11.25.0** (pinned in `package.json`).
+- An account with your chosen host only when you are ready to deploy.
 
 StarryBio uses no application environment variables, database, storage bucket, or secret during a normal installation. Do not create a `.env` file expecting it to change site configuration; the build reads `config/starrybio.config.ts` instead.
 
@@ -80,7 +80,7 @@ pnpm preview
 
 - `pnpm validate` checks the schema and verifies that referenced local assets exist under `public/`.
 - `pnpm build` repeats validation, creates configured generated files and Simple Icons, and writes the deployable site to `dist/`.
-- `pnpm preview` builds and serves `dist/` through Wrangler. It is the closest local check of Cloudflare’s static routing and headers.
+- `pnpm preview` builds and serves `dist/` through Astro without selecting a deployment provider. Use `pnpm preview:cloudflare` when you specifically need to check Wrangler’s routing and `_headers` behavior.
 
 While previewing, verify the home page, a deliberately unknown path (which should show the custom 404 page), every download you enabled, and any analytics browser request only if you are comfortable sending test traffic.
 
@@ -88,6 +88,6 @@ While previewing, verify the home page, a deliberately unknown path (which shoul
 
 1. Choose a theme and layout in [Appearance and Branding](Appearance-and-Branding).
 2. Configure your canonical public URL and sharing metadata in [SEO and Analytics](SEO-and-Analytics).
-3. Deploy the completed static build with [Deploying to Cloudflare](Deploying-to-Cloudflare).
+3. Choose a host in [Deployment Overview](Deployment-Overview), then follow its deployment guide.
 
 If the first command fails, start with the matching symptom in [Troubleshooting](Troubleshooting).

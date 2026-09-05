@@ -22,13 +22,13 @@ The stock application has:
 - no authentication provider;
 - no database, D1, KV, R2, Durable Object, queue, or runtime storage;
 - no form handler or API endpoint;
-- no runtime environment variable or Cloudflare binding requirement.
+- no runtime environment variable or hosting-provider binding requirement.
 
-Site administration is source-code access plus the authority to deploy the Worker. Protect the repository, the Cloudflare account, and any CI credentials accordingly. Use least-privilege Cloudflare access and never commit deployment credentials to the repository.
+Site administration is source-code access plus authority to deploy through the selected host. Protect the repository, provider account, and any CI credentials accordingly. Use least-privilege access and never commit deployment credentials to the repository.
 
 ## Browser security headers
 
-`public/_headers` is deployed with the static site and supplies these protections:
+`public/_headers` is deployed with the static site and supplies these protections on Cloudflare Workers and Netlify. Vercel does not consume that file, so `vercel.json` contains the equivalent security headers. The unit test fails if those two security-header sets diverge.
 
 | Header/policy                                            | Current intent                                                                |
 | -------------------------------------------------------- | ----------------------------------------------------------------------------- |
@@ -72,9 +72,9 @@ The status feature calculates availability in the visitor’s browser using loca
 
 ## Safe operations checklist
 
-1. Keep `config/starrybio.config.ts`, `wrangler.jsonc`, and `_headers` under review and version control.
-2. Run `pnpm validate`, `pnpm build`, and `pnpm preview` before each production deploy.
-3. Do not paste full config files, browser network logs, or Cloudflare authorization material into public issues if they contain identifiers you do not want public.
+1. Keep `config/starrybio.config.ts`, provider configuration, and `_headers` under review and version control.
+2. Run `pnpm validate`, `pnpm build`, and `pnpm preview` before each production deploy; use `pnpm preview:cloudflare` for Cloudflare-specific checks.
+3. Do not paste full config files, browser network logs, or provider authorization material into public issues if they contain identifiers you do not want public.
 4. Update dependencies and run `pnpm release:check` before significant releases.
 5. Report a StarryBio vulnerability privately through the repository’s [GitHub Security Advisory form](https://github.com/nota9x/StarryBio/security/advisories/new), not through a public issue.
 

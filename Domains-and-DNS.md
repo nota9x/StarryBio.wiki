@@ -1,4 +1,4 @@
-StarryBio is deployed as a Cloudflare Worker with static assets. You can use its account-level `workers.dev` address for initial testing or attach a domain/subdomain that is already an active Cloudflare zone for the public site.
+StarryBio can use the temporary hostname supplied by Cloudflare Workers, Vercel, or Netlify for initial testing, then attach a root domain or subdomain for the public site. Domain and TLS setup belongs to the selected hosting provider; the static application itself remains unchanged.
 
 ## Choose the public URL first
 
@@ -15,7 +15,13 @@ qr: {
 },
 ```
 
-This avoids social metadata, generated QR codes, and links referring to a temporary `workers.dev` hostname after a custom domain is ready. See [SEO and Analytics](SEO-and-Analytics) and [Assets and Generated Downloads](Assets-and-Generated-Downloads).
+This avoids social metadata, generated QR codes, and links referring to a temporary provider hostname after a custom domain is ready. See [SEO and Analytics](SEO-and-Analytics) and [Assets and Generated Downloads](Assets-and-Generated-Downloads).
+
+## Vercel and Netlify domains
+
+For Vercel, add the hostname under the project's **Settings > Domains** and follow the DNS records Vercel displays. For Netlify, use the project's **Domain management** view and follow its DNS instructions. Both providers provision TLS after DNS validation. Configure root/`www` or old/new-host redirects in the selected provider, then redeploy after updating `seo.canonicalUrl`.
+
+See [Deploying to Vercel](Deploying-to-Vercel) or [Deploying to Netlify](Deploying-to-Netlify) for the complete workflow. The Cloudflare-specific options below apply only when Cloudflare Workers is the selected host.
 
 ## Use the `workers.dev` URL for initial testing
 
@@ -88,13 +94,13 @@ StarryBio’s built static assets are rooted at `/`. Hosting it only under a sub
 
 ## TLS, redirects, and canonicalization
 
-Cloudflare Custom Domains provision and manage TLS certificates; load the site with `https://` after setup completes. StarryBio does not itself create redirects between:
+Every supported provider can provision and manage TLS certificates; load the site with `https://` after setup completes. StarryBio does not itself create redirects between:
 
 - `www.example.com` and `example.com`
 - an old domain and a new domain
-- `workers.dev` and your custom domain
+- a provider preview/default hostname and your custom domain
 
-Choose one canonical URL in `seo.canonicalUrl`. If you attach more than one hostname, add a Cloudflare redirect rule or another edge-level redirect so visitors and search engines land on that canonical hostname. Do not expect the static page to perform hostname redirects.
+Choose one canonical URL in `seo.canonicalUrl`. If you attach more than one hostname, add a redirect through the selected provider so visitors and search engines land on that canonical hostname. Do not expect the static page to perform hostname redirects.
 
 ## Domain verification checklist
 

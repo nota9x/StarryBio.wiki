@@ -1,1 +1,1 @@
-**StarryBio** · [🏠 Home](Home) · [✨ Configure](Configuration-Reference) · [🚀 Deploy](Deploying-to-Cloudflare) · [🩺 Troubleshoot](Troubleshooting) · [🛠 Developer guide](Development-Setup)
+**StarryBio** · [🏠 Home](Home) · [✨ Configure](Configuration-Reference) · [🚀 Deploy](Deployment-Overview) · [🩺 Troubleshoot](Troubleshooting) · [🛠 Developer guide](Development-Setup)

@@ -1,4 +1,4 @@
-Contributions should preserve StarryBio’s core promise: a strict, configurable static profile site that builds reliably and deploys through Cloudflare Worker static assets.
+Contributions should preserve StarryBio’s core promise: a strict, configurable static profile site that builds one portable artifact for Cloudflare Workers, Vercel, Netlify, and future static hosts.
 
 ## Choose the right starting point
 
@@ -71,7 +71,7 @@ This runs formatting verification, linting, type checking, unit tests, productio
 | Status logic         | Cover timezone-local semantics, overnight intervals, overlap ordering, and exclusive end times. |
 | Generated assets     | Test correct output, escaping, invalid paths/extensions, and stale-file cleanup.                |
 | Analytics            | Add schema/descriptors/tests, keep HTTPS and no-inline-script model, tighten CSP.               |
-| Cloudflare config    | Preview `dist/` through Wrangler and document new bindings/secrets/routes.                      |
+| Deployment config   | Keep the build provider-neutral, preserve header parity, and test/document each affected host.  |
 | New visible behavior | Update both the relevant user wiki page and the configuration starter/example.                  |
 
 ## Pull request hygiene

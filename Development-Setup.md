@@ -2,9 +2,9 @@ This section is for changing StarryBio itself: components, styles, configuration
 
 ## Prerequisites and first run
 
-- Node.js **24.0.0+**
-- pnpm **11.23.0+**
-- A Cloudflare account only to deploy a modified site
+- Node.js **24.x**
+- pnpm **11.25.0**
+- A provider account only to deploy a modified site
 
 ```bash
 git clone https://github.com/nota9x/StarryBio.git
@@ -15,7 +15,7 @@ pnpm dev
 
 `pnpm dev` runs configuration validation, generates the currently configured Simple Icons and generated assets, and starts Astro. The Astro integration in `astro.config.mjs` watches `config/starrybio.config.ts`, invalidates the module graph, and performs a full reload when it changes.
 
-Use `pnpm dev` for iterative work on the page. If you modify generated files, generated asset logic, configuration validation, or `public/_headers`, also run a fresh production build and preview:
+Use `pnpm dev` for iterative work on the page. If you modify generated files, generated asset logic, configuration validation, or deployment headers, also run a fresh production build and preview. Keep `public/_headers` and the Vercel catch-all headers aligned:
 
 ```bash
 pnpm build
@@ -31,14 +31,16 @@ pnpm preview
 | `pnpm icons`                        | Regenerate configured Simple Icons from the pinned package.                 |
 | `pnpm generate`                     | Generate the configured OG image, QR code, and vCard.                       |
 | `pnpm build`                        | Validate, generate, and write production output to `dist/`.                 |
-| `pnpm preview`                      | Build and run the output through Wrangler locally.                          |
+| `pnpm preview`                      | Build and run a provider-neutral Astro preview.                             |
+| `pnpm preview:cloudflare`           | Build and run the output through Wrangler locally.                          |
 | `pnpm format` / `pnpm format:check` | Apply or verify Prettier formatting.                                        |
 | `pnpm lint`                         | Run ESLint.                                                                 |
 | `pnpm typecheck`                    | Run Astro checks and TypeScript without emit.                               |
 | `pnpm test:unit`                    | Run Vitest unit tests.                                                      |
 | `pnpm test:e2e`                     | Build then run Playwright browser tests.                                    |
 | `pnpm release:check`                | Run the complete local release gate, including production dependency audit. |
-| `pnpm deploy`                       | Build then deploy with Wrangler.                                            |
+| `pnpm deploy`                       | Backwards-compatible Cloudflare deployment.                                 |
+| `pnpm deploy:cloudflare`            | Build then deploy with Wrangler.                                            |
 
 The development and deploy scripts use the project’s installed tools, so avoid relying on global Astro or Wrangler versions.
 
@@ -56,7 +58,7 @@ Local source assets belong under `public/`; generated outputs also write there b
 
 ## Working with Cloudflare locally
 
-`pnpm preview` runs `pnpm build && wrangler dev`, serving the static `dist/` directory described by `wrangler.jsonc`. It is useful when a browser issue might be caused by static routing, headers, cache directives, generated outputs, or the deployed asset model rather than Astro development mode.
+`pnpm preview:cloudflare` runs `pnpm build && wrangler dev`, serving the static `dist/` directory described by `wrangler.jsonc`. It is useful when a browser issue might be caused by Cloudflare routing, headers, cache directives, generated outputs, or the deployed asset model rather than Astro development mode. The normal `pnpm preview` uses Astro so development does not select a deployment provider.
 
 The stock project has `assets.directory: "./dist"` and `not_found_handling: "404-page"`. It has no `main` Worker module, Cloudflare bindings, or runtime Worker types because it deploys only static assets. Do not add Worker code, D1, KV, or environment variables unless the feature you are adding truly requires them; that is an architecture change.
 

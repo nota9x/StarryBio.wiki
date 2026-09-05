@@ -42,6 +42,8 @@ There is no server API or persisted application state in this flow. Configuratio
 | `public/`                                | Static user assets and deployed `_headers`.                                          | Adding local media or changing security/cache headers.                   |
 | `tests/`                                 | Vitest unit coverage and Playwright browser release checks.                          | Covering altered behavior.                                               |
 | `wrangler.jsonc`                         | Worker name, compatibility date, static `dist/` asset deployment.                    | Changing Cloudflare deployment/routing.                                  |
+| `vercel.json`                            | Vercel static build, output, and header translation.                                 | Changing Vercel deployment behavior.                                     |
+| `netlify.toml`                           | Netlify static build and publish settings.                                           | Changing Netlify deployment behavior.                                    |
 
 ## Add or change a configuration option
 
@@ -81,7 +83,7 @@ Use CSS custom properties emitted by `getThemeStyle` rather than hard-coding one
 
 Create an Astro page under `src/pages/`. Astro will build a corresponding static HTML output. Link to it through a configured root-relative or relative URL, for example `/about`.
 
-The stock Worker’s `not_found_handling` is `404-page`, which is appropriate for multiple static pages. Do not change it to SPA fallback unless you also implement client-side routing intentionally. If deploying under a subdirectory or route prefix, account for the matching directory structure in `dist/`; stock StarryBio is designed to serve from the hostname root.
+The stock Worker’s `not_found_handling` is `404-page`; Vercel and Netlify natively detect the generated `404.html`. Do not add an SPA fallback unless you also implement client-side routing intentionally. If deploying under a subdirectory or route prefix, account for the matching directory structure in `dist/`; stock StarryBio is designed to serve from the hostname root.
 
 ## Add a browser interaction
 
@@ -94,7 +96,7 @@ Avoid inserting unescaped user configuration into executable JavaScript or `inne
 1. Extend the discriminated analytics schema in `src/config/schema.ts`.
 2. Add a script descriptor branch in `src/config/analytics.ts`.
 3. Use HTTPS script URLs and data attributes; do not add an inline analytics script.
-4. Add the exact script and collection hosts to the CSP in `public/_headers`.
+4. Add the exact script and collection hosts to the CSP in both `public/_headers` and `vercel.json`; the deployment unit test enforces parity.
 5. Add unit coverage and a placeholder-only configuration example.
 6. Update [SEO and Analytics](SEO-and-Analytics) and [Security and Privacy](Security-and-Privacy).
 
@@ -106,8 +108,8 @@ Treat all browser analytics identifiers as public. Never add server-side credent
 
 Use `resolveOutputPath` from `scripts/config-utils.ts` for generated paths so output remains under `public/`. Add coverage to `tests/unit/assets.test.ts` for escaping, file production, and cleanup behavior.
 
-## Evolve Cloudflare deployment deliberately
+## Evolve deployment deliberately
 
-The current Worker has no source entry and serves static assets from `dist/`. Adding API routes, auth, storage, or any Worker binding changes the project’s operational model and documentation requirements. Update `wrangler.jsonc`, add runtime types only if a Worker script is introduced, document secrets/bindings, and test the new deployment path separately.
+All supported providers serve the same static `dist/` artifact. Adding API routes, auth, storage, functions, adapters, or provider bindings changes the project’s operational model and documentation requirements. Keep provider-specific behavior in the thin deployment layer, document secrets/bindings, and test each affected deployment path separately.
 
-For the existing static deployment, use [Deploying to Cloudflare](Deploying-to-Cloudflare). For quality gates and project contribution conventions, use [Testing and Contributing](Testing-and-Contributing).
+For the existing static deployment, use [Deployment Overview](Deployment-Overview). For quality gates and project contribution conventions, use [Testing and Contributing](Testing-and-Contributing).

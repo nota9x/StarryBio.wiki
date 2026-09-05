@@ -83,7 +83,7 @@ Cloudflare Web Analytics is real-user monitoring (RUM): its beacon uses browser 
 
 6. Run `pnpm build`, deploy, then visit the canonical site. Cloudflare says data can take a few minutes to appear.
 
-StarryBio emits the Cloudflare beacon from `https://static.cloudflareinsights.com/beacon.min.js` and passes the token in `data-cf-beacon`. The stock `public/_headers` already permits the script host and Cloudflare’s collection endpoint, so this standard configuration needs no CSP change.
+StarryBio emits the Cloudflare beacon from `https://static.cloudflareinsights.com/beacon.min.js` and passes the token in `data-cf-beacon`. The stock security policy in `public/_headers` and `vercel.json` already permits the script host and Cloudflare’s collection endpoint, so this standard configuration needs no CSP change.
 
 For a Cloudflare-proxied site, the beacon can send to your own `/cdn-cgi/rum` endpoint; for a non-proxied site, Cloudflare documents `cloudflareinsights.com/cdn-cgi/rum`. The existing policy covers both through `'self'` and the Cloudflare insights origin. Verify the beacon request in browser developer tools if data does not arrive.
 
@@ -115,7 +115,7 @@ Google documents that the default website implementation stores a client ID in t
 
 StarryBio initializes Google’s `gtag` once and sends later client-router page views when enabled. It does **not** instrument individual profile link clicks, copy buttons, downloads, or custom conversion events. Adding those requires source changes described in [Architecture and Customization](Architecture-and-Customization).
 
-The stock CSP already allows Google’s standard tag and collection hosts. If you override `scriptSrc`, ensure it remains HTTPS and add its exact origin—and any different collection origin—to `public/_headers` before deployment.
+The stock CSP already allows Google’s standard tag and collection hosts. If you override `scriptSrc`, ensure it remains HTTPS and add its exact origin—and any different collection origin—to both `public/_headers` and the catch-all policy in `vercel.json` before deployment.
 
 ## Plausible Analytics
 
@@ -178,7 +178,7 @@ Umami describes itself as open source, no-cookie/no-fingerprinting analytics wit
    },
    ```
 
-5. Update the Content Security Policy before deploying. The current Umami Cloud script is hosted at `cloud.umami.is`; Umami’s current changelog documents the Cloud collection endpoint at `gateway.umami.is`. In `public/_headers`, add these exact origins to the existing directives:
+5. Update the Content Security Policy before deploying. The current Umami Cloud script is hosted at `cloud.umami.is`; Umami’s current changelog documents the Cloud collection endpoint at `gateway.umami.is`. In `public/_headers`, add these exact origins to the existing directives, then make the equivalent change to the catch-all CSP in `vercel.json`:
 
    ```text
    script-src … https://cloud.umami.is
@@ -201,7 +201,7 @@ analytics: {
 },
 ```
 
-Add `https://analytics.example.com` to both `script-src` and `connect-src` in `public/_headers`, then build and preview. Use the exact script and collection origins documented by your own Umami deployment; a self-hosted installation can customize these paths.
+Add `https://analytics.example.com` to both `script-src` and `connect-src` in `public/_headers` and `vercel.json`, then build and preview. Use the exact script and collection origins documented by your own Umami deployment; a self-hosted installation can customize these paths.
 
 ### Use supported advanced Umami attributes
 
@@ -242,13 +242,13 @@ Before enabling a custom provider:
 
 1. Read the provider’s official install, privacy, and CSP/network documentation.
 2. Confirm the script URL is HTTPS and contains no credential or account-administration secret.
-3. Add the exact script origin to `script-src` and every data-collection origin to `connect-src` in `public/_headers`.
+3. Add the exact script origin to `script-src` and every data-collection origin to `connect-src` in both `public/_headers` and `vercel.json`.
 4. Deploy a preview and inspect successful script and collection requests in the browser Network panel.
 5. Do not use a custom provider to work around a vendor snippet that needs inline JavaScript; StarryBio intentionally keeps analytics initialization out of inline script blocks.
 
 ## Content Security Policy and verification
 
-The stock `public/_headers` CSP already allows the standard Cloudflare, Google, and Plausible hosts, plus the older `analytics.umami.is` host. A provider URL passing StarryBio’s schema does **not** automatically mean the deployed browser CSP will permit it.
+The stock CSP in `public/_headers` and `vercel.json` already allows the standard Cloudflare, Google, and Plausible hosts, plus the older `analytics.umami.is` host. A provider URL passing StarryBio’s schema does **not** automatically mean the deployed browser CSP will permit it. `pnpm test:unit` checks that the two security policies remain aligned.
 
 After any analytics change:
 

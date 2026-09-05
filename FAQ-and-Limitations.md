@@ -28,7 +28,7 @@ No. Links may point to external, relative, root-relative, hash, email, or teleph
 
 ## Can I use my own domain?
 
-Yes, as a Cloudflare Worker Custom Domain or a Worker route in an active Cloudflare zone managed through Cloudflare nameservers. Follow [Domains and DNS](Domains-and-DNS). The stock site does not redirect `www`, root, old domains, or `workers.dev` automatically.
+Yes. Cloudflare Workers, Vercel, and Netlify all support custom domains and managed TLS. Follow [Domains and DNS](Domains-and-DNS) and the selected provider guide. The stock site does not perform hostname redirects itself.
 
 ## Do I need environment variables or secrets?
 
@@ -58,9 +58,9 @@ The visitor’s browser stores a seven-day `SameSite=Lax` first-party cookie. It
 
 No. `footer.copyright` only changes the copyright text. Removing the attribution needs a source change in `src/components/ProfileCard.astro`; evaluate the project license and your distribution obligations before modifying it.
 
-## Can I use GitHub Pages, Vercel, or another static host?
+## Can I use Vercel, Netlify, GitHub Pages, or another static host?
 
-Astro produces static `dist/` files, but this repository is specifically configured and documented for Cloudflare Worker static-assets deployment. Alternative-host workflows are outside the verified stock deployment configuration and may handle `_headers`, 404 behavior, and cache rules differently.
+Vercel and Netlify are first-class supported targets alongside Cloudflare Workers. Follow [Deployment Overview](Deployment-Overview). Other static hosts can publish the same `dist/` output, but must translate the `_headers` policy and configure `404.html` according to their own conventions. GitHub Pages is not a first-class tested target in this repository.
 
 ## Does StarryBio back up my data?
 

@@ -1,6 +1,6 @@
 Start with the command closest to the failure. StarryBio validates configuration during `pnpm dev` and `pnpm build`, so the terminal’s exact field path is normally the most useful diagnostic.
 
-Do not include private Cloudflare credentials, API tokens, or anything you do not want published when asking for help.
+Do not include private hosting credentials, API tokens, or anything you do not want published when asking for help.
 
 ## `pnpm dev` or `pnpm build` fails with an invalid configuration error
 
@@ -98,9 +98,9 @@ Run `pnpm build`, inspect `dist/`, and use `pnpm preview` before redeploying. Se
 
 1. Use the browser Network and Console tabs to identify the exact blocked URL and directive.
 2. Use HTTPS for external resources.
-3. For a custom analytics provider, add the exact script origin to `script-src` and collection origin to `connect-src` in `public/_headers`.
+3. For a custom analytics provider, add the exact script origin to `script-src` and collection origin to `connect-src` in `public/_headers` and the matching catch-all policy in `vercel.json`.
 4. Keep the existing restrictive policy; do not add broad wildcards or `unsafe-inline`.
-5. Run `pnpm preview`, then deploy and retest the canonical domain.
+5. Run `pnpm preview`, use `pnpm preview:cloudflare` if applicable, then deploy and retest the canonical domain.
 
 See [SEO and Analytics](SEO-and-Analytics) and [Security and Privacy](Security-and-Privacy).
 
@@ -117,6 +117,8 @@ pnpm exec wrangler whoami
 ```
 
 Complete the login in the intended account. Check `wrangler.jsonc` for the Worker `name`; the current project has no explicit account ID, bindings, or secrets to repair. In CI, review the CI authentication setup without printing its token.
+
+`pnpm deploy` intentionally remains the Cloudflare compatibility command. Vercel and Netlify use Git-based deployments; inspect the connected Git repository, production branch, and provider build log instead of running this command for those hosts.
 
 ## The Worker deploys but the custom domain is not working
 
@@ -138,7 +140,13 @@ Follow [Domains and DNS](Domains-and-DNS) for the supported Worker-specific setu
 
 **Symptoms:** A bad URL does not serve the intended `404.html`.
 
-**Fix:** Keep `assets.not_found_handling` set to `404-page` in `wrangler.jsonc`, keep `src/pages/404.astro` in the source, rebuild, and deploy. Do not change it to SPA handling for the stock profile site unless you are also intentionally changing routing behavior.
+**Fix:** Keep `src/pages/404.astro` in the source and confirm `pnpm build` emits `dist/404.html`. On Cloudflare, also keep `assets.not_found_handling` set to `404-page` in `wrangler.jsonc`. Vercel and Netlify detect `404.html` without a catch-all rewrite; remove SPA rewrites that turn unknown URLs into `index.html`.
+
+## Vercel or Netlify uses the wrong build settings
+
+**Symptoms:** The provider reports a missing output directory, runs npm instead of pnpm, uses an unsupported Node version, or serves an empty/old site.
+
+**Fix:** Keep the repository root as the provider base/root directory. Vercel should use `vercel.json`; Netlify should use `netlify.toml` and `.node-version`. Confirm the build command is `pnpm build`, output/publish directory is `dist`, Node is 24.x, and there are no stale dashboard overrides. The stock project needs no environment variables. Redeploy after correcting the settings.
 
 ## An update or deployment made the site worse
 
