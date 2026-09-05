@@ -2,7 +2,7 @@ This guide produces a locally running StarryBio site, replaces the starter profi
 
 ## What you need
 
-- Node.js **24.x** (pinned in `.node-version`).
+- Node.js **24.x or 26.0.0+** (`.node-version` selects 24.x for supported provider builds).
 - pnpm **11.25.0** (pinned in `package.json`).
 - An account with your chosen host only when you are ready to deploy.
 
