@@ -34,7 +34,3 @@
 - [Development Setup](Development-Setup)
 - [Architecture and Customization](Architecture-and-Customization)
 - [Testing and Contributing](Testing-and-Contributing)
-
----
-
-[← Documentation home](Home)
