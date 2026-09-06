@@ -3,7 +3,7 @@ This guide produces a locally running StarryBio site, replaces the starter profi
 ## What you need
 
 - Node.js **24.x or 26.0.0+** (`.node-version` selects 24.x for supported provider builds).
-- pnpm **11.25.0** (pinned in `package.json`).
+- pnpm **12.3.4** (pinned in `package.json`).
 - An account with your chosen host only when you are ready to deploy.
 
 StarryBio uses no application environment variables, database, storage bucket, or secret during a normal installation. Do not create a `.env` file expecting it to change site configuration; the build reads `config/starrybio.config.ts` instead.

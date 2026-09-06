@@ -6,7 +6,7 @@ StarryBio deploys to Vercel as a native static Astro site. The committed `vercel
 - A Vercel account connected to that Git provider.
 - StarryBio content configured in `config/starrybio.config.ts`.
 
-Vercel currently supports Node.js 24.x and uses it for the repository's compatible `engines.node` range. The repository's `packageManager` field selects pnpm 11.25.0. The stock project has no application environment variables, either build-time or runtime.
+Vercel currently supports Node.js 24.x and uses it for the repository's compatible `engines.node` range. The repository's `packageManager` field selects pnpm 12.3.4. The stock project has no application environment variables, either build-time or runtime.
 
 ## Import and deploy
 

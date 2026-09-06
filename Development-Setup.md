@@ -3,7 +3,7 @@ This section is for changing StarryBio itself: components, styles, configuration
 ## Prerequisites and first run
 
 - Node.js **24.x or 26.0.0+** (`.node-version` selects 24.x for provider builds)
-- pnpm **11.25.0**
+- pnpm **12.3.4**
 - A provider account only to deploy a modified site
 
 ```bash

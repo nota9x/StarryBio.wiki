@@ -23,7 +23,7 @@ No supported provider needs an Astro adapter because StarryBio has no on-demand/
 - `public/_headers` is the canonical security/cache policy and is consumed directly by Cloudflare Workers and Netlify.
 - Vercel does not consume `_headers`, so `vercel.json` contains a small equivalent header translation. A unit test keeps its security headers aligned with `_headers`.
 - Hashed `/_astro/*` files are cached for one year as immutable. Authored `/assets/*` files use a one-day revalidating browser cache. HTML is revalidated.
-- `.node-version` pins Node.js 24 for reproducible local/Netlify builds. Vercel maps the compatible `package.json` engine range to its supported Node.js 24 runtime. `packageManager` pins pnpm 11.25.0.
+- `.node-version` pins Node.js 24 for reproducible local/Netlify builds. Vercel maps the compatible `package.json` engine range to its supported Node.js 24 runtime. `packageManager` pins pnpm 12.3.4.
 
 The stock project has no required or optional application environment variables. It has no runtime variables, secrets, functions, bindings, databases, or storage services. Provider authentication variables used by a deployment system are operational credentials, not StarryBio application configuration.
 
@@ -33,7 +33,7 @@ Build with `pnpm build` and publish the resulting `dist/` directory at the hostn
 
 1. return `404.html` with HTTP status 404 for unknown paths;
 2. apply the security and cache intent from `public/_headers` using its native syntax;
-3. use Node.js 24 and pnpm 11.25.0 for remote builds; and
+3. use Node.js 24 and pnpm 12.3.4 for remote builds; and
 4. rebuild whenever `config/starrybio.config.ts`, source code, or public assets change.
 
 This works for a plain static server, object storage/CDN, or a future Docker/self-hosted target without adding provider checks to application components. A platform such as Railway, Render, or Fly.io may need a thin static web-server/container layer, but it should still serve the unchanged `dist/` artifact.

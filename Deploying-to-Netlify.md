@@ -6,7 +6,7 @@ StarryBio deploys to Netlify as a native static Astro site. The committed `netli
 - A Netlify account connected to that Git provider.
 - StarryBio content configured in `config/starrybio.config.ts`.
 
-The repository's `.node-version` selects Node.js 24, and `packageManager` selects pnpm 11.25.0 through Corepack. Netlify detects `pnpm-lock.yaml` and installs with pnpm. The stock project has no application environment variables, either build-time or runtime.
+The repository's `.node-version` selects Node.js 24, and `packageManager` selects pnpm 12.3.4 through Corepack. Netlify detects `pnpm-lock.yaml` and installs with pnpm. The stock project has no application environment variables, either build-time or runtime.
 
 ## Import and deploy
 
@@ -19,7 +19,7 @@ The repository's `.node-version` selects Node.js 24, and `packageManager` select
    | Build command     | `pnpm build` |
    | Publish directory | `dist`       |
    | Node.js           | 24.x         |
-   | pnpm              | 11.25.0      |
+   | pnpm              | 12.3.4       |
 
 4. Do not add an Astro Netlify adapter or any environment variables for the stock site.
 5. Deploy, then open the assigned `netlify.app` URL. Check `/`, an asset, a deliberately unknown path, generated downloads, and the browser console.
