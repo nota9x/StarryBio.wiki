@@ -38,7 +38,8 @@ pnpm preview
 | `pnpm typecheck`                    | Run Astro checks and TypeScript without emit.                               |
 | `pnpm test:unit`                    | Run Vitest unit tests.                                                      |
 | `pnpm test:e2e`                     | Build then run Playwright browser tests.                                    |
-| `pnpm release:check`                | Run the complete local release gate, including production dependency audit. |
+| `pnpm check`                        | Run formatting, lint, type, and unit-test checks.                           |
+| `pnpm release:check`                | Run `pnpm check`, browser tests, and the production dependency audit.       |
 | `pnpm deploy`                       | Backwards-compatible Cloudflare deployment.                                 |
 | `pnpm deploy:cloudflare`            | Build then deploy with Wrangler.                                            |
 
@@ -64,18 +65,20 @@ The stock project has `assets.directory: "./dist"` and `not_found_handling: "404
 
 ## Before opening a pull request
 
-Run the narrowest relevant checks during development, then the complete release check for a release-sized change:
+Run the narrowest relevant checks during development:
 
 ```bash
-pnpm format:check
-pnpm lint
-pnpm typecheck
-pnpm test:unit
+pnpm check
 pnpm build
+```
+
+For changes that affect the rendered site, also run:
+
+```bash
 pnpm test:e2e
 ```
 
-or:
+For a release-sized change:
 
 ```bash
 pnpm release:check

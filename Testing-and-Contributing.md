@@ -28,15 +28,13 @@ The public starter configuration in `config/starrybio.config.ts` is part of the 
 
 ## Test layers
 
-### Formatting, linting, and types
+### Formatting, linting, types, and unit tests
 
 ```bash
-pnpm format:check
-pnpm lint
-pnpm typecheck
+pnpm check
 ```
 
-Use `pnpm format` if Prettier reports a formatting difference. `pnpm typecheck` runs both `astro check` and `tsc --noEmit`.
+`pnpm check` runs formatting verification, ESLint, `astro check`, `tsc --noEmit`, and unit tests. Use `pnpm format` if Prettier reports a formatting difference.
 
 ### Unit tests
 
@@ -60,7 +58,7 @@ This builds the project and runs Playwright. Use it for rendered-site behavior: 
 pnpm release:check
 ```
 
-This runs formatting verification, linting, type checking, unit tests, production build, Playwright tests, and `pnpm audit --prod`. It does not publish a release or deploy to Cloudflare.
+This runs `pnpm check`, a production build and Playwright tests, and `pnpm audit --prod`. It does not publish a release or deploy to Cloudflare.
 
 ## Change-specific expectations
 
