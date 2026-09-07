@@ -13,7 +13,7 @@ pnpm install
 pnpm dev
 ```
 
-`pnpm dev` runs configuration validation, generates the currently configured Simple Icons and generated assets, and starts Astro. The Astro integration in `astro.config.mjs` watches `config/starrybio.config.ts`, invalidates the module graph, and performs a full reload when it changes.
+`pnpm dev` runs configuration validation, generates the currently configured Simple Icons and generated assets, and starts Astro. The Astro integration watches the selected configuration module, invalidates the module graph, and performs a full reload when it changes.
 
 Use `pnpm dev` for iterative work on the page. If you modify generated files, generated asset logic, configuration validation, or deployment headers, also run a fresh production build and preview. Keep `public/_headers` and the Vercel catch-all headers aligned:
 
@@ -36,10 +36,14 @@ pnpm preview
 | `pnpm format` / `pnpm format:check` | Apply or verify Prettier formatting.                                        |
 | `pnpm lint`                         | Run ESLint.                                                                 |
 | `pnpm typecheck`                    | Run Astro checks and TypeScript without emit.                               |
-| `pnpm test:unit`                    | Run Vitest unit tests.                                                      |
-| `pnpm test:e2e`                     | Build then run Playwright browser tests.                                    |
+| `pnpm test`                         | Run downstream unit and integration tests.                                  |
+| `pnpm test:unit`                    | Run isolated Vitest unit tests.                                             |
+| `pnpm test:integration`             | Build minimal and customized deployment fixtures in temporary copies.       |
+| `pnpm test:e2e`                     | Build and test the active deployment configuration in Playwright.           |
+| `pnpm test:e2e:fixtures`            | Run deterministic Playwright checks for minimal and customized fixtures.    |
+| `pnpm test:upstream`                | Check maintainer-only starter and repository policy.                        |
 | `pnpm check`                        | Run formatting, lint, type, and unit-test checks.                           |
-| `pnpm release:check`                | Run `pnpm check`, browser tests, and the production dependency audit.       |
+| `pnpm release:check`                | Run checks, all test layers, and the production dependency audit.           |
 | `pnpm deploy`                       | Backwards-compatible Cloudflare deployment.                                 |
 | `pnpm deploy:cloudflare`            | Build then deploy with Wrangler.                                            |
 
@@ -54,6 +58,8 @@ config/starrybio.config.ts
 ```
 
 It imports `StarryBioConfig` and ends with `satisfies StarryBioConfig`. Keep that contract when adding examples or changing settings. The runtime loads it through `src/config/site.ts`, which validates and normalizes it before components receive it.
+
+For a customized deployment, set the non-secret `STARRYBIO_CONFIG_PATH` build input to another TypeScript module with a default export. All validation, generators, Astro, and browser tests use that selected module; without it, StarryBio uses the starter configuration above.
 
 Local source assets belong under `public/`; generated outputs also write there before Astro copies everything to `dist/`. The project ignores generated Simple Icons, `og.png`, `qr.png`, and `contact.vcf`. Do not hand-edit those files as source changes.
 

@@ -111,4 +111,4 @@ Sections, individual links, and featured cards can each use these optional field
 - [SEO and Analytics](SEO-and-Analytics) covers `seo` and `analytics`.
 - [Appearance and Branding](Appearance-and-Branding) covers `theme`, `layout`, `animation`, and `footer`.
 
-There are no StarryBio configuration environment variables. Keep operating configuration in this file and do not place credentials in it.
+StarryBio has no runtime configuration environment variables. For a customized build, `STARRYBIO_CONFIG_PATH` can select another TypeScript config module; it defaults to `config/starrybio.config.ts` and the module must have a default export. Keep credentials out of every configuration file.

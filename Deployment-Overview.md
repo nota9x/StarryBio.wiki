@@ -4,7 +4,7 @@ StarryBio is a static Astro project. Every supported provider starts from the sa
 StarryBio source/config → pnpm build → portable dist/ → hosting-provider layer
 ```
 
-`pnpm build` requires no hosting account or provider credentials. It validates `config/starrybio.config.ts`, generates configured assets and icons, and creates a complete static site in `dist/`. Provider selection happens after that build, except that the GitHub Pages workflow supplies its configured site URL and base path while it builds.
+`pnpm build` requires no hosting account or provider credentials. It validates the selected configuration module, generates configured assets and icons, and creates a complete static site in `dist/`. Provider selection happens after that build, except that the GitHub Pages workflow supplies its configured site URL and base path while it builds.
 
 ## Supported providers
 
@@ -27,7 +27,7 @@ No supported provider needs an Astro server adapter because StarryBio has no on-
 - Hashed Astro assets are cacheable as immutable on Cloudflare, Vercel, and Netlify. Authored `/assets/*` files use the shared cache rules on Cloudflare, Vercel, and Netlify. GitHub Pages controls its own response caching.
 - `.node-version` pins Node.js 24 for reproducible remote builds. `packageManager` pins pnpm 12.3.4; `pnpm-lock.yaml` is the locked dependency graph.
 
-The stock application has no application environment variables, secrets, functions, bindings, databases, or storage services. `STARRYBIO_SITE_URL` and `STARRYBIO_BASE_PATH` are workflow-only build inputs set from `actions/configure-pages`; users do not create or store them as secrets.
+The stock application has no runtime environment variables, secrets, functions, bindings, databases, or storage services. `STARRYBIO_CONFIG_PATH` is an optional non-secret build input for selecting a config module; it defaults to `config/starrybio.config.ts`. `STARRYBIO_SITE_URL` and `STARRYBIO_BASE_PATH` are workflow-only build inputs set from `actions/configure-pages`; users do not create or store them as secrets.
 
 ## Add another static host
 

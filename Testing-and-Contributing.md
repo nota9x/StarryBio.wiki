@@ -36,13 +36,29 @@ pnpm check
 
 `pnpm check` runs formatting verification, ESLint, `astro check`, `tsc --noEmit`, and unit tests. Use `pnpm format` if Prettier reports a formatting difference.
 
+### Downstream tests
+
+```bash
+pnpm test
+```
+
+This runs the portable unit and integration suites for a downstream deployment.
+
 ### Unit tests
 
 ```bash
 pnpm test:unit
 ```
 
-Vitest tests cover configuration schema/defaults/visibility, status scheduling, generated assets, analytics descriptors, Simple Icon output, and the live-config update integration. Place narrow regression tests alongside the relevant existing `tests/unit/*.test.ts` topic.
+Vitest unit tests cover isolated schema, normalization, runtime, generator, security-header, and updater behavior. Place narrow regression tests alongside the relevant existing `tests/unit/*.test.ts` topic.
+
+### Integration builds
+
+```bash
+pnpm test:integration
+```
+
+This builds minimal and heavily customized configurations in temporary project copies without replacing the installation’s configuration or assets.
 
 ### Browser tests
 
@@ -50,7 +66,23 @@ Vitest tests cover configuration schema/defaults/visibility, status scheduling, 
 pnpm test:e2e
 ```
 
-This builds the project and runs Playwright. Use it for rendered-site behavior: document metadata, CSP headers, responsive layout, keyboard/modal behavior, animation preferences, link safety, generated downloads, and static 404 behavior.
+This builds the active configuration and runs Playwright. Expectations are derived from that configuration, and disabled optional features are skipped.
+
+### Fixture browser tests
+
+```bash
+pnpm test:e2e:fixtures
+```
+
+This runs deterministic browser deployments for minimal and heavily customized configurations.
+
+### Upstream repository checks
+
+```bash
+pnpm test:upstream
+```
+
+This checks StarryBio’s stock assets, starter metadata, and maintainer workflows. It is for upstream release work, not downstream deployments.
 
 ### Full release gate
 
@@ -58,7 +90,7 @@ This builds the project and runs Playwright. Use it for rendered-site behavior: 
 pnpm release:check
 ```
 
-This runs `pnpm check`, a production build and Playwright tests, and `pnpm audit`. It does not publish a release or deploy to Cloudflare.
+This runs `pnpm check`, integration and upstream checks, active-config and fixture browser tests, and `pnpm audit`. It does not publish a release or deploy to Cloudflare.
 
 ## Change-specific expectations
 
