@@ -86,6 +86,6 @@ Open **Settings > Domains**, confirm the hostname is assigned to this project’
 
 ### Headers or CSP are missing
 
-Vercel uses the `headers` entries in `vercel.json`, not `public/_headers`. Keep the two source policies aligned; the repository unit test checks the shared catch-all security headers.
+Vercel uses the `headers` entries in `vercel.json`, not `public/_headers`. Run `pnpm headers` after changing analytics; validation rejects stale generated Vercel headers.
 
 For current provider details, consult Vercel’s [Git deployment guide](https://vercel.com/docs/git), [build configuration guide](https://vercel.com/docs/builds/configure-a-build), [package-manager guide](https://vercel.com/docs/package-managers), [version-controlled project configuration](https://vercel.com/docs/project-configuration/vercel-json), [deployment management guide](https://vercel.com/docs/deployments/managing-deployments), and [custom-domain guide](https://vercel.com/docs/domains/set-up-custom-domain). Astro’s general [deployment guide](https://docs.astro.build/en/guides/deploy/) confirms the static `dist` output contract.

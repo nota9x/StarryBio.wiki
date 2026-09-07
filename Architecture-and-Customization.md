@@ -97,7 +97,7 @@ Avoid inserting unescaped user configuration into executable JavaScript or `inne
 1. Extend the discriminated analytics schema in `src/config/schema.ts`.
 2. Add a script descriptor branch in `src/config/analytics.ts`.
 3. Use HTTPS script URLs and data attributes; do not add an inline analytics script.
-4. Add the exact script and collection hosts to the CSP in both `public/_headers` and `vercel.json`; the deployment unit test enforces parity.
+4. Update the generated policy source in `src/config/security-headers.ts`, then run `pnpm headers`.
 5. Add unit coverage and a placeholder-only configuration example.
 6. Update [SEO and Analytics](SEO-and-Analytics) and [Security and Privacy](Security-and-Privacy).
 

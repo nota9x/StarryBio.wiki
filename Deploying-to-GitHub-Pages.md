@@ -1,5 +1,7 @@
 StarryBio deploys to GitHub Pages through the committed GitHub Actions workflow at `.github/workflows/deploy-github-pages.yml`. The workflow builds the actual production site with the locked pnpm dependencies, packages `dist/` with GitHub’s Pages artifact action, and deploys it with the official Pages deployment action. It does not publish generated files to a branch and does not need an Astro adapter.
 
+GitHub Pages does not read `_headers` or `vercel.json`. StarryBio includes the compatible CSP directives in generated HTML, but use a host with response-header controls when you require the full header set.
+
 ## Prerequisites
 
 - A GitHub repository containing your configured StarryBio copy.

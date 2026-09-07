@@ -21,8 +21,8 @@ No supported provider needs an Astro server adapter because StarryBio has no on-
 ## Shared behavior
 
 - `src/pages/404.astro` builds to `dist/404.html`. GitHub Pages, Vercel, and Netlify serve it for an unmatched static path; Cloudflare selects it through `assets.not_found_handling`.
-- `public/_headers` is the canonical security/cache policy for Cloudflare Workers and Netlify. Vercel reads the equivalent header rules from `vercel.json` and a unit test keeps the CSP in sync.
-- GitHub Pages deploys the static files but does **not** interpret `_headers` or `vercel.json`; it cannot apply StarryBio’s custom CSP, cache, or browser-security headers. See [GitHub Pages](Deploying-to-GitHub-Pages) before choosing it for a site that requires those controls.
+- `pnpm headers` generates the Cloudflare/Netlify `_headers` policy and matching Vercel rules from the selected analytics configuration. `pnpm build` rejects stale generated headers.
+- GitHub Pages deploys the static files but does **not** interpret `_headers` or `vercel.json`. Generated pages include compatible CSP directives, but full response-header coverage requires another host. See [GitHub Pages](Deploying-to-GitHub-Pages).
 - On root-hostname deployments, local assets and root-relative internal links use `/`. During a GitHub Pages build, `actions/configure-pages` supplies the actual Pages base path to Astro. This makes a project site such as `https://USERNAME.github.io/REPOSITORY/` emit links and public assets below `/REPOSITORY/`, without changing Cloudflare, Vercel, Netlify, or ordinary root-hosted builds.
 - Hashed Astro assets are cacheable as immutable on Cloudflare, Vercel, and Netlify. Authored `/assets/*` files use the shared cache rules on Cloudflare, Vercel, and Netlify. GitHub Pages controls its own response caching.
 - `.node-version` pins Node.js 24 for reproducible remote builds. `packageManager` pins pnpm 12.3.4; `pnpm-lock.yaml` is the locked dependency graph.

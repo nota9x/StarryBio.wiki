@@ -28,19 +28,22 @@ Site administration is source-code access plus authority to deploy through the s
 
 ## Browser security headers
 
-`public/_headers` is deployed with the static site and supplies these protections on Cloudflare Workers and Netlify. Vercel does not consume that file, so `vercel.json` contains the equivalent security headers. GitHub Pages does not interpret either file and cannot apply StarryBio’s custom response headers; choose a host with header controls when that is required. The unit test fails if the Cloudflare/Netlify and Vercel security-header sets diverge.
+`pnpm headers` generates `public/_headers` from the selected analytics configuration and updates Vercel’s equivalent rules in `vercel.json`. `pnpm validate` and `pnpm build` fail when either generated policy is stale. Cloudflare Workers and Netlify use the resulting `_headers` file; Vercel uses `vercel.json`.
+
+GitHub Pages cannot apply those custom response headers, but generated pages include the compatible CSP directives in HTML. Choose a host with response-header controls when full header coverage is required.
 
 | Header/policy                                            | Current intent                                                                |
 | -------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | Content Security Policy                                  | Limits scripts, connections, images, frames, forms, and other resource types. |
+| `Strict-Transport-Security: max-age=31536000`            | Tells browsers to use HTTPS for future visits.                                |
 | `X-Content-Type-Options: nosniff`                        | Prevents MIME sniffing.                                                       |
 | `Referrer-Policy: strict-origin-when-cross-origin`       | Limits cross-origin referrer detail.                                          |
 | `Permissions-Policy`                                     | Disables camera, microphone, and geolocation.                                 |
 | `X-Frame-Options: DENY` and CSP `frame-ancestors 'none'` | Blocks framing/clickjacking.                                                  |
 
-The CSP uses `default-src 'self'`, disallows objects, limits forms to the same origin, and does not allow `script-src 'unsafe-inline'`. It permits HTTPS images because StarryBio supports remote image URLs. It already allowlists the bundled analytics providers’ documented hosts.
+The CSP uses `default-src 'self'`, disallows objects, limits forms to the same origin, and does not allow `script-src 'unsafe-inline'`. It permits HTTPS images because StarryBio supports remote image URLs. Script and connection origins are scoped to the selected analytics provider.
 
-If you add a custom analytics script or a self-hosted provider, update `script-src` and, where the provider sends requests, `connect-src` in the same file. Do not broadly replace the policy with `https:` or add `unsafe-inline` merely to make an error disappear. See [SEO and Analytics](SEO-and-Analytics).
+After changing `analytics`, run `pnpm headers`, then build and preview. Do not broadly replace the policy with `https:` or add `unsafe-inline` merely to make an error disappear. See [SEO and Analytics](SEO-and-Analytics).
 
 ## Links and assets
 

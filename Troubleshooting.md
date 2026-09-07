@@ -92,13 +92,13 @@ Run `pnpm build`, inspect `dist/`, and use `pnpm preview` before redeploying. Se
 
 **Symptoms:** Images, fonts, scripts, or analytics requests fail in the browser console; the console mentions Content Security Policy.
 
-**Likely causes:** A custom/self-hosted analytics host is not in `public/_headers`, the remote URL is wrong, or an HTTP resource is blocked on the HTTPS site.
+**Likely causes:** Generated headers are stale, the remote URL is wrong, or an HTTP resource is blocked on the HTTPS site.
 
 **Fix:**
 
 1. Use the browser Network and Console tabs to identify the exact blocked URL and directive.
 2. Use HTTPS for external resources.
-3. For a custom analytics provider, add the exact script origin to `script-src` and collection origin to `connect-src` in `public/_headers` and the matching catch-all policy in `vercel.json`.
+3. Run `pnpm headers` after changing analytics, then rebuild.
 4. Keep the existing restrictive policy; do not add broad wildcards or `unsafe-inline`.
 5. Run `pnpm preview`, use `pnpm preview:cloudflare` if applicable, then deploy and retest the canonical domain.
 

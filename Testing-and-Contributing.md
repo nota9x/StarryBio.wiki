@@ -58,7 +58,7 @@ This builds the project and runs Playwright. Use it for rendered-site behavior: 
 pnpm release:check
 ```
 
-This runs `pnpm check`, a production build and Playwright tests, and `pnpm audit --prod`. It does not publish a release or deploy to Cloudflare.
+This runs `pnpm check`, a production build and Playwright tests, and `pnpm audit`. It does not publish a release or deploy to Cloudflare.
 
 ## Change-specific expectations
 

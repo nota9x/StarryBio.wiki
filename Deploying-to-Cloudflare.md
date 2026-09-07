@@ -99,7 +99,7 @@ public/ ────────────────────────
 src/ ─ Astro compilation ─────────────────────┘
 ```
 
-`public/_headers` is included in the static output and controls the deployed CSP, cache behavior, and browser security headers. Public assets use the configured static cache rules; hashed Astro assets have a one-year immutable cache rule. See [Security and Privacy](Security-and-Privacy).
+`pnpm headers` generates `public/_headers` from the selected analytics configuration; it is included in the static output and controls the deployed CSP, cache behavior, and browser security headers. Public assets use the configured static cache rules; hashed Astro assets have a one-year immutable cache rule. See [Security and Privacy](Security-and-Privacy).
 
 The generated Simple Icon directory, QR code, OG image, and vCard may be ignored by Git but are created before build and included in `dist/` when enabled. See [Assets and Generated Downloads](Assets-and-Generated-Downloads).
 

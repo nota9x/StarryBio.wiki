@@ -90,7 +90,7 @@ pnpm release:check
 pnpm preview
 ```
 
-`pnpm release:check` runs `pnpm check`, browser tests with a production build, and `pnpm audit --prod`. It does not deploy, create a Git tag, publish a package, or change a hosted site.
+`pnpm release:check` runs `pnpm check`, browser tests with a production build, and `pnpm audit`. It does not deploy, create a Git tag, publish a package, or change a hosted site.
 
 Only deploy to Cloudflare after the checks and manual preview pass:
 

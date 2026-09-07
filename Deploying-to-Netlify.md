@@ -71,6 +71,6 @@ Remove any SPA catch-all redirect. Keep `src/pages/404.astro`, verify `pnpm buil
 
 ### Headers or CSP are missing
 
-Confirm the build output contains `dist/_headers`. Netlify reads that file only from the published output; a `_headers` file outside `dist/` is not deployed. For custom analytics, update both `public/_headers` and the matching Vercel policy as described in [Security and Privacy](Security-and-Privacy).
+Confirm the build output contains `dist/_headers`. Netlify reads that file only from the published output; a `_headers` file outside `dist/` is not deployed. Run `pnpm headers` after changing analytics, as described in [Security and Privacy](Security-and-Privacy).
 
 For current provider details, consult Netlify’s [project import guide](https://docs.netlify.com/manage/projects/add-new-project/), [Astro build settings](https://docs.netlify.com/build/frameworks/overview/), [dependency management](https://docs.netlify.com/build/configure-builds/manage-dependencies/), [file-based configuration](https://docs.netlify.com/build/configure-builds/file-based-configuration/), and [custom-domain guide](https://docs.netlify.com/manage/domains/manage-domains/assign-a-domain-to-your-site-app/). Astro’s general [deployment guide](https://docs.astro.build/en/guides/deploy/) confirms the static `dist` output contract.
