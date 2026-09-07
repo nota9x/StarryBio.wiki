@@ -38,18 +38,18 @@ The pages linked below explain the behavior of each group. This page records the
 ```ts
 {
   pageTitle: 'Ada Lovelace',
-  favicon: 'assets/images/favicon.svg',
+  favicon: 'assets/images/default/favicon.svg',
   profile: {
     name: 'Ada Lovelace',
     description: 'Mathematician and programmer.',
-    image: 'assets/images/profile.svg',
+    image: 'assets/images/default/profile.svg',
     layout: 'vertical', // optional: 'vertical' or 'horizontal'
   },
   sections: [],
 }
 ```
 
-`profile.name`, `profile.description`, and `profile.image` must be non-empty. A local image path may be written as `assets/images/profile.svg` or `/assets/images/profile.svg`; both resolve under `public/`. An image may instead be an HTTP(S) URL. See [Assets and Generated Downloads](Assets-and-Generated-Downloads).
+`profile.name`, `profile.description`, and `profile.image` must be non-empty. Local image paths resolve under `public/`; store your own images under `public/assets/images/`. An image may instead be an HTTP(S) URL. See [Assets and Generated Downloads](Assets-and-Generated-Downloads).
 
 ## Theme, layout, and motion defaults
 

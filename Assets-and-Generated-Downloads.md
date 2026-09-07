@@ -9,7 +9,8 @@ public/
 └── assets/
     └── images/
         ├── profile.jpg
-        └── project-cover.webp
+        ├── project-cover.webp
+        └── default/             # StarryBio defaults
 ```
 
 ```ts
@@ -18,10 +19,12 @@ profile: {
   description: 'Designer and writer.',
   image: 'assets/images/profile.jpg',
 },
-favicon: '/assets/images/favicon.svg',
+favicon: '/assets/images/default/favicon.svg',
 ```
 
 Both `assets/images/profile.jpg` and `/assets/images/profile.jpg` resolve to the same file under `public/`. On Cloudflare, Vercel, Netlify, and normal static hosts, StarryBio emits the asset below `/assets/...`; on a GitHub Pages project site, it emits `/REPOSITORY/assets/...` automatically. `pnpm validate` confirms each configured local asset exists and is inside that directory. Paths that try to leave `public/` are rejected.
+
+Keep your own images directly under `public/assets/images/` or its custom subdirectories. The `default/` directory is maintained by StarryBio and may change during updates.
 
 HTTP(S) asset URLs are also supported:
 

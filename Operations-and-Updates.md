@@ -28,74 +28,29 @@ For a link, profile, theme, status, or analytics change:
 
 Generated files are rebuilt on each build. You do not upload them manually, and disabling an enabled generator removes its configured and default output before the new static build.
 
-## Update StarryBio safely
+## Update StarryBio
 
-StarryBio includes a repository-aware update command:
+Run the updater from your StarryBio directory:
 
 ```bash
 pnpm starrybio:update
 ```
 
-The command uses the canonical `starrybio` remote. If that remote does not exist, it adds `https://github.com/nota9x/StarryBio.git`, fetches its default branch, and then:
+It checks for a newer release, prepares the update, and asks before installing. Your configuration and custom files are preserved when they can be merged safely. If a customization conflicts with the release, the current installation is left unchanged and the updater reports the affected paths.
 
-1. Records the current commit under `refs/starrybio-update-backups/`.
-2. Stashes tracked and untracked working-tree changes.
-3. Rebases local commits onto the fetched StarryBio branch, resolving conflicts file-by-file according to the selected policy.
-4. Falls back to a merge if the rebase cannot complete.
-5. Preserves skipped files, restores the stash, and runs `pnpm up`.
-
-The default conflict policy is `local`: it keeps the fork's version of a conflicting file. Use `--conflicts upstream` to choose upstream versions or `--conflicts abort` to stop on ordinary conflicts. Binary, delete/modify, and restored-stash conflicts use the same file-level handling. Every failed Git operation is aborted before another strategy starts. If integration cannot complete, the command resets the branch to its exact starting commit and restores the stash. The recovery ref remains available until you delete it deliberately.
-
-`pnpm-lock.yaml` is special: its conflicts are accepted automatically with the upstream version as a temporary base, even with `--conflicts abort`. The final `pnpm up` regenerates the dependency graph and lockfile after every successful StarryBio integration, whether or not dependency files conflicted. Review and commit any resulting `package.json` or `pnpm-lock.yaml` changes.
-
-`README.md` is preserved by default, even when upstream changed it without causing a conflict. Use repeatable skip globs to preserve other installation-specific files:
-
-```bash
-pnpm starrybio:update --skip "config/**" --skip "public/assets/images/**"
-```
-
-For persistent updater settings, create `.starrybio-updater.json` in the installation:
-
-```json
-{
-  "conflictStrategy": "local",
-  "skip": ["config/**", "public/assets/images/**"]
-}
-```
-
-Config-file skips are added to the default `README.md` skip. Set `"useDefaultSkips": false` or pass `--no-default-skips` to permit README updates. Use `--config <path>` to select another config file or `--no-config` to ignore it.
-
-Preview the plan without fetching or changing anything:
+Useful options:
 
 ```bash
 pnpm starrybio:update --dry-run
+pnpm starrybio:update --check
+pnpm starrybio:update --yes
 ```
 
-Useful options include:
-
-```bash
-pnpm starrybio:update --conflicts upstream
-pnpm starrybio:update --branch main
-pnpm starrybio:update --remote upstream --remote-url https://github.com/nota9x/StarryBio.git
-```
-
-`--remote-url` is used only when the named remote does not already exist. Existing remote URLs are never rewritten automatically. Dependency updates cannot be disabled; `pnpm up` always runs after a successful integration.
-
-After a successful update, inspect `git status` and `git diff`, including dependency files changed by `pnpm up`. If the command reports a stash that it could not restore, resolve it deliberately before committing. Do not replace your edited configuration with the repository starter file merely to make a conflict disappear.
-
-Then run the release checks and preview:
+After a successful update, preview the site and deploy it again:
 
 ```bash
 pnpm release:check
 pnpm preview
-```
-
-`pnpm release:check` runs `pnpm check`, browser tests with a production build, and `pnpm audit`. It does not deploy, create a Git tag, publish a package, or change a hosted site.
-
-Only deploy to Cloudflare after the checks and manual preview pass:
-
-```bash
-pnpm deploy
 ```
 
 ## v2 to v3 configuration migration

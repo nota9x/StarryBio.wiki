@@ -40,12 +40,12 @@ The supplied configuration is a complete, working example. Replace its identity 
 ```ts
 const config = {
   pageTitle: "Your Name — Links",
-  favicon: "assets/images/favicon.svg",
+  favicon: "assets/images/default/favicon.svg",
 
   profile: {
     name: "Your Name",
     description: "A short description of what you do.",
-    image: "assets/images/profile.svg",
+    image: "assets/images/default/profile.svg",
   },
 
   sections: [
