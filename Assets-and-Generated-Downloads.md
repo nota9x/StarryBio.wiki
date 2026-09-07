@@ -21,7 +21,7 @@ profile: {
 favicon: '/assets/images/favicon.svg',
 ```
 
-Both `assets/images/profile.jpg` and `/assets/images/profile.jpg` resolve to the same file under `public/`. `pnpm validate` confirms each configured local asset exists and is inside that directory. Paths that try to leave `public/` are rejected.
+Both `assets/images/profile.jpg` and `/assets/images/profile.jpg` resolve to the same file under `public/`. On Cloudflare, Vercel, Netlify, and normal static hosts, StarryBio emits the asset below `/assets/...`; on a GitHub Pages project site, it emits `/REPOSITORY/assets/...` automatically. `pnpm validate` confirms each configured local asset exists and is inside that directory. Paths that try to leave `public/` are rejected.
 
 HTTP(S) asset URLs are also supported:
 
@@ -67,7 +67,7 @@ seo: {
 
 The generator uses the selected StarryBio theme, the profile name, and the title/subtitle fallback shown above. It creates SVG directly when the output ends in `.svg`; otherwise it renders a PNG. The default output path is `public/og.png`.
 
-Generating a file does not automatically add it to social metadata. Set `seo.image` to the matching public URL, as in the example, and configure an absolute `seo.canonicalUrl` so the generated image becomes an absolute sharing URL. See [SEO and Analytics](SEO-and-Analytics).
+Generating a file does not automatically add it to social metadata. Set `seo.image` to the matching public path, as in the example, and configure an absolute `seo.canonicalUrl` so the generated image becomes an absolute sharing URL. For a GitHub Pages project site, the canonical URL must include `/REPOSITORY/`; the Pages workflow rebases the local image path before it is made absolute. See [SEO and Analytics](SEO-and-Analytics).
 
 ## Generated QR code
 

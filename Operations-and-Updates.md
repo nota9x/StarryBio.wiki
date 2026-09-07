@@ -1,4 +1,4 @@
-Operating StarryBio is largely a build-and-deploy workflow. There is no live content database to migrate and no server process to restart; each release replaces the static assets deployed by the Worker.
+Operating StarryBio is largely a build-and-deploy workflow. There is no live content database to migrate and no server process to restart; each release replaces the static artifact at the selected host.
 
 ## Routine content change
 
@@ -14,11 +14,15 @@ For a link, profile, theme, status, or analytics change:
    pnpm preview
    ```
 
-4. Deploy when satisfied.
+4. Deploy with the selected provider:
 
-   ```bash
-   pnpm deploy
-   ```
+   - **GitHub Pages:** commit and push to `main`; the Pages workflow builds and deploys automatically.
+   - **Vercel or Netlify:** commit and push to the configured production branch; the connected Git project builds and deploys automatically.
+   - **Cloudflare Workers:** run the bundled deploy command.
+
+     ```bash
+     pnpm deploy
+     ```
 
 5. Verify the canonical production URL, an unknown route, and any generated download or third-party analytics integration you enabled.
 
@@ -86,9 +90,9 @@ pnpm release:check
 pnpm preview
 ```
 
-`pnpm release:check` runs `pnpm check`, browser tests with a production build, and `pnpm audit --prod`. It does not deploy, create a Git tag, publish a package, or change your Cloudflare site.
+`pnpm release:check` runs `pnpm check`, browser tests with a production build, and `pnpm audit --prod`. It does not deploy, create a Git tag, publish a package, or change a hosted site.
 
-Only deploy after the checks and manual preview pass:
+Only deploy to Cloudflare after the checks and manual preview pass:
 
 ```bash
 pnpm deploy

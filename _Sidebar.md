@@ -21,6 +21,7 @@
 
 - [Deployment Overview](Deployment-Overview)
 - [Deploying to Cloudflare](Deploying-to-Cloudflare)
+- [Deploying to GitHub Pages](Deploying-to-GitHub-Pages)
 - [Deploying to Vercel](Deploying-to-Vercel)
 - [Deploying to Netlify](Deploying-to-Netlify)
 - [Domains and DNS](Domains-and-DNS)

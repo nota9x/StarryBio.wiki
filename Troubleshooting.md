@@ -118,7 +118,7 @@ pnpm exec wrangler whoami
 
 Complete the login in the intended account. Check `wrangler.jsonc` for the Worker `name`; the current project has no explicit account ID, bindings, or secrets to repair. In CI, review the CI authentication setup without printing its token.
 
-`pnpm deploy` intentionally remains the Cloudflare compatibility command. Vercel and Netlify use Git-based deployments; inspect the connected Git repository, production branch, and provider build log instead of running this command for those hosts.
+`pnpm deploy` intentionally remains the Cloudflare compatibility command. GitHub Pages, Vercel, and Netlify use repository-triggered deployments; inspect the connected repository, production branch or workflow, and provider build log instead of running this command for those hosts.
 
 ## The Worker deploys but the custom domain is not working
 
@@ -140,13 +140,19 @@ Follow [Domains and DNS](Domains-and-DNS) for the supported Worker-specific setu
 
 **Symptoms:** A bad URL does not serve the intended `404.html`.
 
-**Fix:** Keep `src/pages/404.astro` in the source and confirm `pnpm build` emits `dist/404.html`. On Cloudflare, also keep `assets.not_found_handling` set to `404-page` in `wrangler.jsonc`. Vercel and Netlify detect `404.html` without a catch-all rewrite; remove SPA rewrites that turn unknown URLs into `index.html`.
+**Fix:** Keep `src/pages/404.astro` in the source and confirm `pnpm build` emits `dist/404.html`. On Cloudflare, also keep `assets.not_found_handling` set to `404-page` in `wrangler.jsonc`. GitHub Pages, Vercel, and Netlify serve `404.html` without a catch-all rewrite; remove SPA rewrites that turn unknown URLs into `index.html`.
+
+## GitHub Pages deploys but assets use the wrong path
+
+**Symptoms:** The homepage opens at `https://USERNAME.github.io/REPOSITORY/`, but scripts, images, generated downloads, or a root-relative internal link return 404.
+
+**Fix:** In **Settings > Pages**, set **Build and deployment > Source** to **GitHub Actions**, then inspect the **Configure GitHub Pages** and **Build site** workflow steps. The workflow must pass the action’s configured `base_path` to the build; do not add `/REPOSITORY` manually in `astro.config.mjs` or component URLs. Rebuild locally with `STARRYBIO_BASE_PATH=/REPOSITORY` and confirm `dist/index.html` contains `/REPOSITORY/_astro/` and `/REPOSITORY/assets/`. See [Deploying to GitHub Pages](Deploying-to-GitHub-Pages).
 
 ## Vercel or Netlify uses the wrong build settings
 
 **Symptoms:** The provider reports a missing output directory, runs npm instead of pnpm, uses an unsupported Node version, or serves an empty/old site.
 
-**Fix:** Keep the repository root as the provider base/root directory. Vercel should use `vercel.json`; Netlify should use `netlify.toml` and `.node-version`. Confirm the build command is `pnpm build`, output/publish directory is `dist`, Node is 24.x, and there are no stale dashboard overrides. The stock project needs no environment variables. Redeploy after correcting the settings.
+**Fix:** Keep the repository root as the provider base/root directory. Vercel uses `vercel.json`; Netlify uses `netlify.toml` and `.node-version`. Confirm the build command is `pnpm build`, output/publish directory is `dist`, and Node is 24.x. The committed `vercel.json` overrides Vercel’s listed build fields, and `netlify.toml` takes precedence over matching Netlify dashboard values. Vercel also needs the non-secret build variable `ENABLE_EXPERIMENTAL_COREPACK=1` so it can use the pinned pnpm 12 version; Netlify reads that version directly from `packageManager`. The stock project needs no application secrets. Redeploy after correcting the provider configuration.
 
 ## An update or deployment made the site worse
 

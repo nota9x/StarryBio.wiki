@@ -1,4 +1,4 @@
-StarryBio can use the temporary hostname supplied by Cloudflare Workers, Vercel, or Netlify for initial testing, then attach a root domain or subdomain for the public site. Domain and TLS setup belongs to the selected hosting provider; the static application itself remains unchanged.
+StarryBio can use the default hostname supplied by GitHub Pages, Cloudflare Workers, Vercel, or Netlify for initial testing, then attach a root domain or subdomain for the public site. Domain and TLS setup belongs to the selected hosting provider; the static application itself remains unchanged.
 
 ## Choose the public URL first
 
@@ -17,9 +17,15 @@ qr: {
 
 This avoids social metadata, generated QR codes, and links referring to a temporary provider hostname after a custom domain is ready. See [SEO and Analytics](SEO-and-Analytics) and [Assets and Generated Downloads](Assets-and-Generated-Downloads).
 
+## GitHub Pages domains
+
+For a GitHub Pages project site, the default canonical URL must include the repository path, for example `https://USERNAME.github.io/REPOSITORY/`. A user or organization site named `USERNAME.github.io` or `ORGANIZATION.github.io` has no repository path. StarryBio’s GitHub Actions workflow reads the Pages configuration and builds the matching Astro base path automatically.
+
+To use a custom domain, set it first in **Settings > Pages > Custom domain**, then create the DNS record GitHub requests. Use an account-host CNAME target such as `USERNAME.github.io`, not a URL containing the repository name. GitHub’s custom workflow ignores `CNAME` files, so do not add one under `public/`. When GitHub has verified the DNS record, enable **Enforce HTTPS** and push the canonical-URL update. The detailed [GitHub Pages guide](Deploying-to-GitHub-Pages) includes exact project/user-site URL rules and DNS values.
+
 ## Vercel and Netlify domains
 
-For Vercel, add the hostname under the project's **Settings > Domains** and follow the DNS records Vercel displays. For Netlify, use the project's **Domain management** view and follow its DNS instructions. Both providers provision TLS after DNS validation. Configure root/`www` or old/new-host redirects in the selected provider, then redeploy after updating `seo.canonicalUrl`.
+For Vercel, add the hostname under the project’s **Settings > Domains** and follow the project-specific DNS records Vercel displays. For Netlify, choose **Domain management > Add a domain > Add a domain you already own**, then choose Netlify DNS or an external DNS provider. Both providers provision HTTPS after DNS validation. Configure root/`www` or old/new-host redirects in the selected provider, then redeploy after updating `seo.canonicalUrl`.
 
 See [Deploying to Vercel](Deploying-to-Vercel) or [Deploying to Netlify](Deploying-to-Netlify) for the complete workflow. The Cloudflare-specific options below apply only when Cloudflare Workers is the selected host.
 
@@ -90,7 +96,7 @@ A normal Worker route is different from a Custom Domain. It matches a path patte
 }
 ```
 
-StarryBio’s built static assets are rooted at `/`. Hosting it only under a subdirectory requires a `dist/` structure that mirrors that subdirectory, so this is an advanced customization—not the normal one-hostname setup. The stock site has no base-path configuration. Prefer a dedicated subdomain such as `links.example.com`.
+StarryBio’s built static assets are normally rooted at `/`. The GitHub Pages workflow is the supported exception: it receives the Pages base path and builds a project-site artifact below `/REPOSITORY/`. A Cloudflare Worker route under a path prefix still requires its own matching routing/build design, so prefer a dedicated subdomain such as `links.example.com` instead of treating that Pages behavior as a general Worker route solution.
 
 ## TLS, redirects, and canonicalization
 
@@ -106,7 +112,7 @@ Choose one canonical URL in `seo.canonicalUrl`. If you attach more than one host
 
 1. `https://<canonical-host>/` returns the correct site and a valid certificate.
 2. `https://<canonical-host>/does-not-exist` returns the custom StarryBio 404 page.
-3. `/assets/...` files load and generated `qr.png`/`contact.vcf` files download when enabled.
+3. Local assets and generated `qr.png`/`contact.vcf` files load and download when enabled. On a GitHub Pages project site, their URL starts with `/REPOSITORY/`; on a root or custom-domain deployment, it starts with `/`.
 4. Page source contains the intended canonical and Open Graph URL values.
 5. If another hostname is used, it redirects to the canonical URL rather than serving duplicate content.
 

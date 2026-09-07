@@ -28,7 +28,7 @@ No. Links may point to external, relative, root-relative, hash, email, or teleph
 
 ## Can I use my own domain?
 
-Yes. Cloudflare Workers, Vercel, and Netlify all support custom domains and managed TLS. Follow [Domains and DNS](Domains-and-DNS) and the selected provider guide. The stock site does not perform hostname redirects itself.
+Yes. GitHub Pages, Cloudflare Workers, Vercel, and Netlify all support custom domains and HTTPS. Follow [Domains and DNS](Domains-and-DNS) and the selected provider guide. The stock site does not perform hostname redirects itself.
 
 ## Do I need environment variables or secrets?
 
@@ -60,7 +60,7 @@ No. `footer.copyright` only changes the copyright text. Removing the attribution
 
 ## Can I use Vercel, Netlify, GitHub Pages, or another static host?
 
-Vercel and Netlify are first-class supported targets alongside Cloudflare Workers. Follow [Deployment Overview](Deployment-Overview). Other static hosts can publish the same `dist/` output, but must translate the `_headers` policy and configure `404.html` according to their own conventions. GitHub Pages is not a first-class tested target in this repository.
+GitHub Pages, Vercel, Netlify, and Cloudflare Workers are first-class supported targets. Follow [Deployment Overview](Deployment-Overview). Other static hosts can publish the same `dist/` output, but must translate the `_headers` policy and configure `404.html` according to their own conventions. GitHub Pages does not apply `_headers` or custom response-header rules.
 
 ## Does StarryBio back up my data?
 

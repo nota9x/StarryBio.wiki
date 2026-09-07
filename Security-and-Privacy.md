@@ -28,7 +28,7 @@ Site administration is source-code access plus authority to deploy through the s
 
 ## Browser security headers
 
-`public/_headers` is deployed with the static site and supplies these protections on Cloudflare Workers and Netlify. Vercel does not consume that file, so `vercel.json` contains the equivalent security headers. The unit test fails if those two security-header sets diverge.
+`public/_headers` is deployed with the static site and supplies these protections on Cloudflare Workers and Netlify. Vercel does not consume that file, so `vercel.json` contains the equivalent security headers. GitHub Pages does not interpret either file and cannot apply StarryBio’s custom response headers; choose a host with header controls when that is required. The unit test fails if the Cloudflare/Netlify and Vercel security-header sets diverge.
 
 | Header/policy                                            | Current intent                                                                |
 | -------------------------------------------------------- | ----------------------------------------------------------------------------- |

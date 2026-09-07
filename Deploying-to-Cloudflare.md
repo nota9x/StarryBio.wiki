@@ -1,5 +1,11 @@
 StarryBio builds a static Astro site into `dist/` and deploys it with Wrangler as a Cloudflare Worker using static assets. It is not a Cloudflare Pages project and does not run an Astro adapter or a custom Worker entry point.
 
+<div align="center">
+  <a href="https://deploy.workers.cloudflare.com/?url=https://github.com/nota9x/StarryBio"><img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare" height="32"></a>
+</div>
+
+The button opens Cloudflare’s deployment flow for a copy of this repository. Continue with the preparation steps below to give the Worker a unique name and set the correct canonical URL.
+
 ## What the deployment needs
 
 | Required                                | Why                                                               |

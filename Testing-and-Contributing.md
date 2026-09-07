@@ -1,4 +1,4 @@
-Contributions should preserve StarryBio’s core promise: a strict, configurable static profile site that builds one portable artifact for Cloudflare Workers, Vercel, Netlify, and future static hosts.
+Contributions should preserve StarryBio’s core promise: a strict, configurable static profile site that builds one portable artifact for GitHub Pages, Cloudflare Workers, Vercel, Netlify, and future static hosts.
 
 ## Choose the right starting point
 
@@ -69,7 +69,7 @@ This runs `pnpm check`, a production build and Playwright tests, and `pnpm audit
 | Status logic         | Cover timezone-local semantics, overnight intervals, overlap ordering, and exclusive end times. |
 | Generated assets     | Test correct output, escaping, invalid paths/extensions, and stale-file cleanup.                |
 | Analytics            | Add schema/descriptors/tests, keep HTTPS and no-inline-script model, tighten CSP.               |
-| Deployment config   | Keep the build provider-neutral, preserve header parity, and test/document each affected host.  |
+| Deployment config    | Keep the build provider-neutral, preserve header parity, and test/document each affected host.  |
 | New visible behavior | Update both the relevant user wiki page and the configuration starter/example.                  |
 
 ## Pull request hygiene

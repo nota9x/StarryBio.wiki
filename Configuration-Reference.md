@@ -1,7 +1,7 @@
 StarryBio reads one strict TypeScript object from `config/starrybio.config.ts`. End the object with `satisfies StarryBioConfig`; this keeps editor type checking while the same schema validates the configuration during `pnpm validate`, `pnpm dev`, and `pnpm build`.
 
 ```ts
-import type { StarryBioConfig } from '../src/config/schema';
+import type { StarryBioConfig } from "../src/config/schema";
 
 const config = {
   // configuration
@@ -26,7 +26,7 @@ export default config;
 | `announcement` | No       | Dismissible site-wide notice.                                         | Not rendered                    |
 | `seo`          | No       | Description, canonical URL, sharing image, and theme color.           | Derived from page/profile/theme |
 | `ogImage`      | No       | Build-time social image generator.                                    | Disabled                        |
-| `qr`           | No       | Build-time QR generator with an optional profile download action.      | Disabled                        |
+| `qr`           | No       | Build-time QR generator with an optional profile download action.     | Disabled                        |
 | `analytics`    | No       | One supported external analytics provider.                            | `{ provider: 'none' }`          |
 | `contactCard`  | No       | Build-time downloadable vCard generator.                              | Disabled                        |
 | `footer`       | No       | Custom copyright text.                                                | `© <current year> StarryBio`    |
@@ -97,7 +97,7 @@ Sections, individual links, and featured cards can each use these optional field
 
 ## URL and file safety rules
 
-- Link destinations accept HTTP(S), `mailto:`, `tel:`, root-relative paths, normal relative paths, and—where allowed—hash links. `javascript:` and protocol-relative URLs are rejected.
+- Link destinations accept HTTP(S), `mailto:`, `tel:`, root-relative paths, normal relative paths, and—where allowed—hash links. Root-relative internal paths are rebased for GitHub Pages project sites; normal relative paths remain page-relative. `javascript:` and protocol-relative URLs are rejected.
 - Featured-card URLs do not accept a hash target. Link and announcement URLs do.
 - Asset URLs must be HTTP(S) or a safe path under `public/`; parent traversal is rejected.
 - Generated output must stay under `public/`. OG and QR outputs must end in `.png` or `.svg`; vCards must end in `.vcf`.

@@ -1,38 +1,40 @@
-StarryBio is a static Astro project. Every supported provider uses the same application build:
+StarryBio is a static Astro project. Every supported provider starts from the same application build:
 
 ```text
 StarryBio source/config → pnpm build → portable dist/ → hosting-provider layer
 ```
 
-`pnpm build` requires no hosting account or provider credentials. It validates `config/starrybio.config.ts`, generates configured assets and icons, and creates a complete static site in `dist/`. Provider selection happens only after that build.
+`pnpm build` requires no hosting account or provider credentials. It validates `config/starrybio.config.ts`, generates configured assets and icons, and creates a complete static site in `dist/`. Provider selection happens after that build, except that the GitHub Pages workflow supplies its configured site URL and base path while it builds.
 
 ## Supported providers
 
-| Provider           | Provider file     | Build command | Publish directory | Deployment guide                         |
-| ------------------ | ----------------- | ------------- | ----------------- | ---------------------------------------- |
-| Cloudflare Workers | `wrangler.jsonc`  | `pnpm build`  | `dist`            | [Cloudflare](Deploying-to-Cloudflare)    |
-| Vercel             | `vercel.json`     | `pnpm build`  | `dist`            | [Vercel](Deploying-to-Vercel)            |
-| Netlify            | `netlify.toml`    | `pnpm build`  | `dist`            | [Netlify](Deploying-to-Netlify)          |
-| Other static hosts | provider-specific | `pnpm build`  | `dist`            | Use the portability notes below.         |
+| Provider           | Provider file                               | Build command | Publish directory     | Deployment guide                          |
+| ------------------ | ------------------------------------------- | ------------- | --------------------- | ----------------------------------------- |
+| GitHub Pages       | `.github/workflows/deploy-github-pages.yml` | `pnpm build`  | `dist` Pages artifact | [GitHub Pages](Deploying-to-GitHub-Pages) |
+| Cloudflare Workers | `wrangler.jsonc`                            | `pnpm build`  | `dist`                | [Cloudflare](Deploying-to-Cloudflare)     |
+| Vercel             | `vercel.json` + Corepack build variable     | `pnpm build`  | `dist`                | [Vercel](Deploying-to-Vercel)             |
+| Netlify            | `netlify.toml`                              | `pnpm build`  | `dist`                | [Netlify](Deploying-to-Netlify)           |
+| Other static hosts | provider-specific                           | `pnpm build`  | `dist`                | Use the portability notes below.          |
 
-No supported provider needs an Astro adapter because StarryBio has no on-demand/server-rendered routes. Do not install `@astrojs/vercel`, `@astrojs/netlify`, or another server adapter unless a future source change genuinely adds server-side behavior.
+No supported provider needs an Astro server adapter because StarryBio has no on-demand or server-rendered routes. Do not install `@astrojs/vercel`, `@astrojs/netlify`, or another server adapter unless a future source change genuinely adds server-side behavior.
 
 ## Shared behavior
 
-- `src/pages/404.astro` builds to `dist/404.html`. Cloudflare selects it through `assets.not_found_handling`; Vercel and Netlify detect it natively.
-- `public/_headers` is the canonical security/cache policy and is consumed directly by Cloudflare Workers and Netlify.
-- Vercel does not consume `_headers`, so `vercel.json` contains a small equivalent header translation. A unit test keeps its security headers aligned with `_headers`.
-- Hashed `/_astro/*` files are cached for one year as immutable. Authored `/assets/*` files use a one-day revalidating browser cache. HTML is revalidated.
-- `.node-version` pins Node.js 24 for reproducible local/Netlify builds. Vercel maps the compatible `package.json` engine range to its supported Node.js 24 runtime. `packageManager` pins pnpm 12.3.4.
+- `src/pages/404.astro` builds to `dist/404.html`. GitHub Pages, Vercel, and Netlify serve it for an unmatched static path; Cloudflare selects it through `assets.not_found_handling`.
+- `public/_headers` is the canonical security/cache policy for Cloudflare Workers and Netlify. Vercel reads the equivalent header rules from `vercel.json` and a unit test keeps the CSP in sync.
+- GitHub Pages deploys the static files but does **not** interpret `_headers` or `vercel.json`; it cannot apply StarryBio’s custom CSP, cache, or browser-security headers. See [GitHub Pages](Deploying-to-GitHub-Pages) before choosing it for a site that requires those controls.
+- On root-hostname deployments, local assets and root-relative internal links use `/`. During a GitHub Pages build, `actions/configure-pages` supplies the actual Pages base path to Astro. This makes a project site such as `https://USERNAME.github.io/REPOSITORY/` emit links and public assets below `/REPOSITORY/`, without changing Cloudflare, Vercel, Netlify, or ordinary root-hosted builds.
+- Hashed Astro assets are cacheable as immutable on Cloudflare, Vercel, and Netlify. Authored `/assets/*` files use the shared cache rules on Cloudflare, Vercel, and Netlify. GitHub Pages controls its own response caching.
+- `.node-version` pins Node.js 24 for reproducible remote builds. `packageManager` pins pnpm 12.3.4; `pnpm-lock.yaml` is the locked dependency graph.
 
-The stock project has no required or optional application environment variables. It has no runtime variables, secrets, functions, bindings, databases, or storage services. Provider authentication variables used by a deployment system are operational credentials, not StarryBio application configuration.
+The stock application has no application environment variables, secrets, functions, bindings, databases, or storage services. `STARRYBIO_SITE_URL` and `STARRYBIO_BASE_PATH` are workflow-only build inputs set from `actions/configure-pages`; users do not create or store them as secrets.
 
 ## Add another static host
 
 Build with `pnpm build` and publish the resulting `dist/` directory at the hostname root. Configure the host to:
 
 1. return `404.html` with HTTP status 404 for unknown paths;
-2. apply the security and cache intent from `public/_headers` using its native syntax;
+2. apply the security and cache intent from `public/_headers` using its native syntax, if it supports custom response headers;
 3. use Node.js 24 and pnpm 12.3.4 for remote builds; and
 4. rebuild whenever `config/starrybio.config.ts`, source code, or public assets change.
 
@@ -46,5 +48,4 @@ pnpm build
 pnpm preview
 ```
 
-`pnpm preview` uses Astro and is provider-neutral. Use `pnpm preview:cloudflare` to verify Cloudflare's `_headers` and custom-404 handling specifically. Local verification does not prove that a remote account, custom domain, or production CDN is configured correctly; follow the chosen provider guide for those checks.
-
+`pnpm preview` uses Astro and verifies the normal root-hosted build. Use `pnpm preview:cloudflare` to verify Cloudflare’s `_headers` and custom-404 handling specifically. The GitHub Pages guide includes the separate project-site build check. Local verification does not prove that a remote account, custom domain, or production CDN is configured correctly; follow the chosen provider guide for those checks.

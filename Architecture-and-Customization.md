@@ -23,27 +23,28 @@ There is no server API or persisted application state in this flow. Configuratio
 
 ## Project map
 
-| Location                                 | Responsibility                                                                       | Edit here when…                                                          |
-| ---------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| `config/starrybio.config.ts`             | Complete example/site configuration.                                                 | Changing one deployed profile’s content or supported settings.           |
-| `src/config/schema.ts`                   | Zod schema, TypeScript types, validation, defaults, normalization, visibility rules. | Adding/changing a public config field or its default.                    |
-| `src/config/site.ts`                     | Imports, validates, and normalizes the user config.                                  | Changing how the sole config entry is loaded.                            |
-| `src/config/themes.ts`                   | Preset token definitions and CSS-property generation.                                | Adding or changing a built-in theme preset.                              |
-| `src/config/icons.ts`                    | Simple Icon normalization, filenames, and raw-path handling.                         | Changing icon configuration/generation behavior.                         |
-| `src/config/analytics.ts`                | Provider script descriptors and safe data attribute serialization.                   | Adding or adjusting an analytics provider.                               |
-| `src/config/urls.ts` / `image-assets.ts` | External-link safety attributes and local/generated asset URL conversion.            | Changing URL or asset rendering rules.                                   |
-| `src/pages/index.astro`                  | The profile home page composition.                                                   | Adding/reordering page-level components.                                 |
-| `src/pages/404.astro`                    | Custom static 404 page.                                                              | Changing unknown-route presentation.                                     |
-| `src/layouts/BaseLayout.astro`           | HTML document, SEO, analytics injection, starfield container, client bootstrapping.  | Changing document-level markup or page-wide integrations.                |
-| `src/components/`                        | Profile, links, featured cards, announcement, status, SEO, analytics, and icons.     | Changing a specific visible feature.                                     |
-| `src/scripts/`                           | Browser interactions.                                                                | Changing copy, schedule/dialog, starfield, announcement, or GA behavior. |
-| `src/styles/`                            | Theme tokens, layout rules, shared components, motion, Tailwind import.              | Changing CSS or responsive behavior.                                     |
-| `scripts/`                               | Validation, generated asset, Simple Icon, and live-config tooling.                   | Changing build-time behavior.                                            |
-| `public/`                                | Static user assets and deployed `_headers`.                                          | Adding local media or changing security/cache headers.                   |
-| `tests/`                                 | Vitest unit coverage and Playwright browser release checks.                          | Covering altered behavior.                                               |
-| `wrangler.jsonc`                         | Worker name, compatibility date, static `dist/` asset deployment.                    | Changing Cloudflare deployment/routing.                                  |
-| `vercel.json`                            | Vercel static build, output, and header translation.                                 | Changing Vercel deployment behavior.                                     |
-| `netlify.toml`                           | Netlify static build and publish settings.                                           | Changing Netlify deployment behavior.                                    |
+| Location                                    | Responsibility                                                                       | Edit here when…                                                          |
+| ------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `config/starrybio.config.ts`                | Complete example/site configuration.                                                 | Changing one deployed profile’s content or supported settings.           |
+| `src/config/schema.ts`                      | Zod schema, TypeScript types, validation, defaults, normalization, visibility rules. | Adding/changing a public config field or its default.                    |
+| `src/config/site.ts`                        | Imports, validates, and normalizes the user config.                                  | Changing how the sole config entry is loaded.                            |
+| `src/config/themes.ts`                      | Preset token definitions and CSS-property generation.                                | Adding or changing a built-in theme preset.                              |
+| `src/config/icons.ts`                       | Simple Icon normalization, filenames, and raw-path handling.                         | Changing icon configuration/generation behavior.                         |
+| `src/config/analytics.ts`                   | Provider script descriptors and safe data attribute serialization.                   | Adding or adjusting an analytics provider.                               |
+| `src/config/urls.ts` / `image-assets.ts`    | External-link safety attributes and local/generated asset URL conversion.            | Changing URL or asset rendering rules.                                   |
+| `src/pages/index.astro`                     | The profile home page composition.                                                   | Adding/reordering page-level components.                                 |
+| `src/pages/404.astro`                       | Custom static 404 page.                                                              | Changing unknown-route presentation.                                     |
+| `src/layouts/BaseLayout.astro`              | HTML document, SEO, analytics injection, starfield container, client bootstrapping.  | Changing document-level markup or page-wide integrations.                |
+| `src/components/`                           | Profile, links, featured cards, announcement, status, SEO, analytics, and icons.     | Changing a specific visible feature.                                     |
+| `src/scripts/`                              | Browser interactions.                                                                | Changing copy, schedule/dialog, starfield, announcement, or GA behavior. |
+| `src/styles/`                               | Theme tokens, layout rules, shared components, motion, Tailwind import.              | Changing CSS or responsive behavior.                                     |
+| `scripts/`                                  | Validation, generated asset, Simple Icon, and live-config tooling.                   | Changing build-time behavior.                                            |
+| `public/`                                   | Static user assets and deployed `_headers`.                                          | Adding local media or changing security/cache headers.                   |
+| `tests/`                                    | Vitest unit coverage and Playwright browser release checks.                          | Covering altered behavior.                                               |
+| `wrangler.jsonc`                            | Worker name, compatibility date, static `dist/` asset deployment.                    | Changing Cloudflare deployment/routing.                                  |
+| `vercel.json`                               | Vercel static build, output, and header translation.                                 | Changing Vercel deployment behavior.                                     |
+| `netlify.toml`                              | Netlify static build and publish settings.                                           | Changing Netlify deployment behavior.                                    |
+| `.github/workflows/deploy-github-pages.yml` | GitHub Pages build, Pages metadata, artifact upload, and deployment.                 | Changing the Pages deployment behavior.                                  |
 
 ## Add or change a configuration option
 
@@ -81,9 +82,9 @@ Use CSS custom properties emitted by `getThemeStyle` rather than hard-coding one
 
 ## Add a new page or route
 
-Create an Astro page under `src/pages/`. Astro will build a corresponding static HTML output. Link to it through a configured root-relative or relative URL, for example `/about`.
+Create an Astro page under `src/pages/`. Astro will build a corresponding static HTML output. Configured root-relative links such as `/about` are rebased automatically for a GitHub Pages project site; relative links retain normal page-relative behavior. In source components, use `toSitePath()` for a root-relative internal link and `toAbsoluteAssetPath()` for an asset under `public/` so the same code remains portable.
 
-The stock Worker’s `not_found_handling` is `404-page`; Vercel and Netlify natively detect the generated `404.html`. Do not add an SPA fallback unless you also implement client-side routing intentionally. If deploying under a subdirectory or route prefix, account for the matching directory structure in `dist/`; stock StarryBio is designed to serve from the hostname root.
+The stock Worker’s `not_found_handling` is `404-page`; GitHub Pages, Vercel, and Netlify natively serve the generated `404.html`. Do not add an SPA fallback unless you also implement client-side routing intentionally. The GitHub Pages workflow is the supported subpath deployment path; other hosts should serve the normal root-hostname artifact unless their own routing/build design accounts for a prefix.
 
 ## Add a browser interaction
 

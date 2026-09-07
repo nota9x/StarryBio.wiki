@@ -1,4 +1,4 @@
-This guide produces a locally running StarryBio site, replaces the starter profile, and prepares one portable build for [Cloudflare, Vercel, Netlify, or another static host](Deployment-Overview). All normal site changes begin in `config/starrybio.config.ts`.
+This guide produces a locally running StarryBio site, replaces the starter profile, and prepares one portable build for [GitHub Pages, Cloudflare, Vercel, Netlify, or another static host](Deployment-Overview). All normal site changes begin in `config/starrybio.config.ts`.
 
 ## What you need
 
@@ -39,24 +39,24 @@ The supplied configuration is a complete, working example. Replace its identity 
 
 ```ts
 const config = {
-  pageTitle: 'Your Name — Links',
-  favicon: 'assets/images/favicon.svg',
+  pageTitle: "Your Name — Links",
+  favicon: "assets/images/favicon.svg",
 
   profile: {
-    name: 'Your Name',
-    description: 'A short description of what you do.',
-    image: 'assets/images/profile.svg',
+    name: "Your Name",
+    description: "A short description of what you do.",
+    image: "assets/images/profile.svg",
   },
 
   sections: [
     {
-      title: 'Find me online',
+      title: "Find me online",
       links: [
         {
-          label: 'GitHub',
-          subtitle: '@your-name',
-          url: 'https://github.com/your-name',
-          icon: { simpleIcon: 'GitHub' },
+          label: "GitHub",
+          subtitle: "@your-name",
+          url: "https://github.com/your-name",
+          icon: { simpleIcon: "GitHub" },
         },
       ],
     },
